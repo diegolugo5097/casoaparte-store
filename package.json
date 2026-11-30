@@ -13,7 +13,8 @@
     "dev:server": "node --watch server/index.js",
     "dev:client": "npm --prefix client run dev",
     "seed": "node server/seed.js",
-    "seed:force": "node server/seed.js --force"
+    "seed:force": "node server/seed.js --force",
+    "admin": "node server/create-admin.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
