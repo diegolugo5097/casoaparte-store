@@ -7,6 +7,18 @@
     <title>CasoAparte Store</title>
     <meta name="description" content="CasoAparte Store — Coleccionables, Krosmaster, D&D y Bandai." />
     <meta name="theme-color" content="#1E4C9E" />
+    <script>
+      // Aplica el tema antes de pintar para evitar un destello blanco en modo noche
+      (function () {
+        try {
+          if (location.pathname.indexOf('/admin') === 0) return;
+          var t = localStorage.getItem('casoaparte_theme');
+          if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = t;
+          if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d1016');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,4 +1,4 @@
-import { normalize } from './format.js';
+import { activeDiscount, finalPrice, normalize } from './format.js';
 
 const STOP_WORDS = new Set(
   (
@@ -106,6 +106,23 @@ export function answer(message, { faqs, products, categories, bot }) {
     return { text: '¡Con gusto! Si necesitas algo más, aquí estoy. 🎲', chips: 'menu' };
   }
 
+  if (/\b(oferta|ofertas|descuento|descuentos|promo|promocion|promociones|rebaja|rebajas|sale)\b/.test(text)) {
+    const deals = products
+      .filter(p => activeDiscount(p))
+      .sort((a, b) => activeDiscount(b).percent - activeDiscount(a).percent);
+    if (deals.length) {
+      return {
+        text: `¡Sí! Ahora mismo hay ${deals.length} producto${deals.length === 1 ? '' : 's'} con descuento 🔥`,
+        products: deals.slice(0, 4),
+        chips: deals.length > 4 ? { offers: deals.length } : 'after-products'
+      };
+    }
+    return {
+      text: 'En este momento no tenemos descuentos activos, pero escríbenos por WhatsApp y te avisamos de las próximas promos.',
+      chips: { whatsapp: '¿Tienen promociones próximamente?' }
+    };
+  }
+
   const featuredIntent = /\b(destacad|novedad|nuevo|recomienda|recomendado|top|mejor)/.test(text);
   const cheapIntent = /\b(barat|economic|menos de|bajo precio|regalo)/.test(text);
 
@@ -142,7 +159,7 @@ export function answer(message, { faqs, products, categories, bot }) {
   if (cheapIntent) {
     const cheapest = pool
       .filter(p => Number(p.price) > 0 && normalize(p.status) !== 'agotado')
-      .sort((a, b) => a.price - b.price)
+      .sort((a, b) => finalPrice(a) - finalPrice(b))
       .slice(0, 4);
     if (cheapest.length) {
       return {

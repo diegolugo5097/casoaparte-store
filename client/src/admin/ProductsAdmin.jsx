@@ -7,6 +7,139 @@ import { Drawer, Field, GalleryEditor, Switch, useToast } from './ui.jsx';
 
 const CTA_SUGGESTIONS = ['Consultar', '¡A Estrenar!', '¡Arma tu colección ya!', 'Pedir por WhatsApp', 'Reservar'];
 
+const pad = n => String(n).padStart(2, '0');
+
+/** ISO → valor para <input type="datetime-local"> en la hora del navegador. */
+function toLocalInput(value) {
+  if (!value) return '';
+  const d = new Date(value);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+const fromLocalInput = value => (value ? new Date(value).toISOString() : null);
+
+/** Estado del descuento según las fechas: active | scheduled | expired | null. */
+export function discountStatus(p, now = Date.now()) {
+  if (!p.discountPercent) return null;
+  if (p.discountStarts && new Date(p.discountStarts).getTime() > now) return 'scheduled';
+  if (p.discountEnds && new Date(p.discountEnds).getTime() <= now) return 'expired';
+  return 'active';
+}
+
+const STATUS_LABEL = { active: 'Activo', scheduled: 'Programado', expired: 'Vencido' };
+const discounted = (price, percent) => Math.round((price * (100 - percent)) / 100 / 100) * 100;
+
+function DiscountEditor({ form, set }) {
+  const percent = Number(form.discountPercent) || 0;
+  const price = Number(form.price) || 0;
+
+  const setEndIn = hours => {
+    const end = new Date(Date.now() + hours * 3600 * 1000);
+    end.setMinutes(59, 0, 0);
+    set('discountEnds', toLocalInput(end));
+  };
+
+  const endOfMonth = () => {
+    const now = new Date();
+    set('discountEnds', toLocalInput(new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59)));
+  };
+
+  const status = discountStatus({
+    discountPercent: percent,
+    discountStarts: fromLocalInput(form.discountStarts),
+    discountEnds: fromLocalInput(form.discountEnds)
+  });
+
+  return (
+    <div className="card">
+      <div className="row">
+        <div>
+          <h2>Descuento</h2>
+          <p className="hint" style={{ marginBottom: 0 }}>
+            Se aplica solo entre las fechas que elijas y desaparece al vencer. Sin fechas = activo hasta que lo quites.
+          </p>
+        </div>
+        <span className="spacer" />
+        {status && <span className={`badge discount-${status}`}>{STATUS_LABEL[status]}</span>}
+      </div>
+
+      <div className="row" style={{ margin: '16px 0 12px' }}>
+        {[10, 15, 20, 30, 50].map(value => (
+          <button
+            key={value}
+            type="button"
+            className={`btn btn-sm${percent === value ? ' btn-primary' : ''}`}
+            onClick={() => set('discountPercent', value)}
+          >
+            -{value}%
+          </button>
+        ))}
+        <input
+          className="input"
+          style={{ width: 110, minHeight: 32 }}
+          type="number"
+          min={0}
+          max={95}
+          placeholder="Otro %"
+          value={form.discountPercent}
+          onChange={e => set('discountPercent', e.target.value)}
+        />
+        {percent > 0 && (
+          <button
+            type="button"
+            className="btn btn-sm btn-danger"
+            onClick={() => {
+              set('discountPercent', '');
+              set('discountStarts', '');
+              set('discountEnds', '');
+            }}
+          >
+            Quitar descuento
+          </button>
+        )}
+      </div>
+
+      {percent > 0 && (
+        <>
+          <div className="form-grid">
+            <Field label="Empieza" hint="Vacío = desde ya.">
+              <input
+                type="datetime-local"
+                value={form.discountStarts}
+                onChange={e => set('discountStarts', e.target.value)}
+              />
+            </Field>
+            <Field label="Termina" hint="Vacío = sin fecha de fin.">
+              <input type="datetime-local" value={form.discountEnds} onChange={e => set('discountEnds', e.target.value)} />
+            </Field>
+          </div>
+
+          <div className="row" style={{ marginTop: 10 }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--muted)' }}>Duración rápida:</span>
+            <button type="button" className="btn btn-sm" onClick={() => setEndIn(24)}>24 horas</button>
+            <button type="button" className="btn btn-sm" onClick={() => setEndIn(72)}>3 días</button>
+            <button type="button" className="btn btn-sm" onClick={() => setEndIn(168)}>1 semana</button>
+            <button type="button" className="btn btn-sm" onClick={endOfMonth}>Hasta fin de mes</button>
+            <button type="button" className="btn btn-sm" onClick={() => set('discountEnds', '')}>Sin fin</button>
+          </div>
+
+          <div className="discount-preview">
+            {price ? (
+              <>
+                <s>{formatPrice(price)}</s>
+                <strong>{formatPrice(discounted(price, percent))}</strong>
+                <span>ahorran {formatPrice(price - discounted(price, percent))}</span>
+              </>
+            ) : (
+              <span style={{ color: 'var(--danger)' }}>Ponle un precio al producto para poder aplicar el descuento.</span>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 const EMPTY = {
   code: '',
   name: '',
@@ -20,6 +153,9 @@ const EMPTY = {
   cta: 'Consultar',
   active: true,
   sortOrder: '',
+  discountPercent: '',
+  discountStarts: '',
+  discountEnds: '',
   images: []
 };
 
@@ -45,6 +181,9 @@ function ProductEditor({ product, onClose, onSaved, onDeleted }) {
     year: product.year ?? '',
     price: product.price ?? '',
     sortOrder: product.sortOrder ?? '',
+    discountPercent: product.discountPercent ?? '',
+    discountStarts: toLocalInput(product.discountStarts),
+    discountEnds: toLocalInput(product.discountEnds),
     images: product.images || []
   }));
   const [error, setError] = useState('');
@@ -66,6 +205,8 @@ function ProductEditor({ product, onClose, onSaved, onDeleted }) {
     try {
       const body = {
         ...form,
+        discountStarts: fromLocalInput(form.discountStarts),
+        discountEnds: fromLocalInput(form.discountEnds),
         sortOrder:
           form.sortOrder === ''
             ? isNew
@@ -178,6 +319,8 @@ function ProductEditor({ product, onClose, onSaved, onDeleted }) {
           </Field>
         </div>
 
+        <DiscountEditor form={form} set={set} />
+
         <div className="row" style={{ gap: 28 }}>
           <Switch checked={form.active} onChange={v => set('active', v)} label="Visible en la tienda" />
           <Switch pink checked={form.featured} onChange={v => set('featured', v)} label="Destacado" />
@@ -213,6 +356,7 @@ export default function ProductsAdmin() {
       if (filter === 'featured' && !p.featured) return false;
       if (filter === 'noimages' && p.images.length) return false;
       if (filter === 'noprice' && p.price) return false;
+      if (filter === 'discount' && !discountStatus(p)) return false;
       const hay = normalize(`${p.code} ${p.name} ${p.collection}`);
       return terms.every(t => hay.includes(t));
     });
@@ -269,6 +413,7 @@ export default function ProductsAdmin() {
           <option value="inactive">Ocultos</option>
           <option value="noimages">Sin fotos</option>
           <option value="noprice">Sin precio</option>
+          <option value="discount">Con descuento</option>
         </select>
       </div>
 
@@ -306,7 +451,25 @@ export default function ProductsAdmin() {
                   <span className="badge">{p.category || 'Sin categoría'}</span>
                 </td>
                 <td style={{ whiteSpace: 'nowrap' }}>
-                  {p.price ? formatPrice(p.price) : <span className="badge warn">Consultar</span>}
+                  {!p.price ? (
+                    <span className="badge warn">Consultar</span>
+                  ) : discountStatus(p) === 'active' ? (
+                    <>
+                      <s style={{ color: 'var(--muted)', fontSize: '0.75rem' }}>{formatPrice(p.price)}</s>
+                      <div style={{ color: 'var(--pink)', fontWeight: 800 }}>
+                        {formatPrice(discounted(p.price, p.discountPercent))}
+                      </div>
+                    </>
+                  ) : (
+                    formatPrice(p.price)
+                  )}
+                  {discountStatus(p) && (
+                    <div>
+                      <span className={`badge discount-${discountStatus(p)}`}>
+                        -{p.discountPercent}% · {STATUS_LABEL[discountStatus(p)]}
+                      </span>
+                    </div>
+                  )}
                 </td>
                 <td className="hide-sm">
                   <select

@@ -88,4 +88,32 @@ Cada producto tiene un enlace compartible: `https://tu-dominio/?p=KM018`.
 - La categoría Bandai no tiene imagen de tarjeta: súbela desde **Categorías**.
 - Las respuestas del bot sobre envíos y pagos son genéricas: ajústalas con tus condiciones reales.
 
+## Descuentos por tiempo
+
+En **Productos → Editar → Descuento** eliges el porcentaje (atajos de 10 %, 15 %, 20 %, 30 % y 50 %, u otro valor) y,
+opcionalmente, cuándo empieza y cuándo termina (atajos: 24 horas, 3 días, 1 semana, hasta fin de mes).
+
+- En la tienda se ve el precio anterior tachado, el precio con descuento, la etiqueta `-20%` y una cuenta regresiva.
+- Aparece una sección **Ofertas** y un filtro 🔥 **Ofertas** en el catálogo, solo cuando hay descuentos activos.
+- El bot responde a "ofertas", "descuentos" o "promos", y el mensaje de WhatsApp incluye el precio con descuento.
+- Al vencer, el descuento desaparece solo. En el panel queda marcado como *Vencido* para que lo renueves o lo quites.
+- Los descuentos programados (con fecha de inicio futura) se ven en el panel como *Programado* y no aparecen en la tienda hasta esa fecha.
+- El precio final se redondea a la centena más cercana.
+
+## Modo noche
+
+Botón de sol y luna en el encabezado de la tienda. La primera vez se usa el modo del sistema del visitante; después se recuerda
+su elección. El cambio usa una transición circular desde el botón en Chrome, Edge y Safari 18+, y un fundido en los demás.
+Los estilos están en `client/src/store/dark.css`. El panel de administrador se mantiene en modo claro.
+
+## Administradores desde la consola
+
+Usa la `DATABASE_URL` de tu `.env`, que es la misma base que usa la tienda publicada:
+
+```bash
+npm run admin -- correo@ejemplo.com "contraseña" "Nombre"   # crear (o cambiar la clave si ya existe)
+npm run admin -- --list                                    # ver todos
+npm run admin -- --delete correo@ejemplo.com               # quitar acceso
+```
+
 Para volver a cargar el catálogo original desde cero (**borra todo lo editado**): `npm run seed:force`.

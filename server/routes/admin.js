@@ -139,6 +139,29 @@ function productPayload(body) {
   }
   if (!name) throw new HttpError(400, 'El nombre del producto es obligatorio.');
 
+  const dateOrNull = (value, label) => {
+    if (!value) return null;
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) throw new HttpError(400, `La fecha de ${label} no es válida.`);
+    return date.toISOString();
+  };
+
+  let discountPercent = intOrNull(body.discountPercent);
+  if (discountPercent !== null && (discountPercent < 0 || discountPercent > 95)) {
+    throw new HttpError(400, 'El descuento debe estar entre 1% y 95%.');
+  }
+  if (!discountPercent) discountPercent = null;
+
+  const discountStarts = discountPercent ? dateOrNull(body.discountStarts, 'inicio del descuento') : null;
+  const discountEnds = discountPercent ? dateOrNull(body.discountEnds, 'fin del descuento') : null;
+
+  if (discountStarts && discountEnds && new Date(discountEnds) <= new Date(discountStarts)) {
+    throw new HttpError(400, 'La fecha de fin del descuento debe ser posterior a la de inicio.');
+  }
+  if (discountPercent && !intOrNull(body.price)) {
+    throw new HttpError(400, 'Para aplicar un descuento el producto necesita un precio.');
+  }
+
   const images = Array.isArray(body.images)
     ? [...new Set(body.images.map(Number).filter(Number.isInteger))]
     : [];
@@ -156,6 +179,9 @@ function productPayload(body) {
     cta: text(body.cta),
     active: body.active === undefined ? true : bool(body.active),
     sortOrder: intOrNull(body.sortOrder) ?? 0,
+    discountPercent,
+    discountStarts,
+    discountEnds,
     images
   };
 }
@@ -178,7 +204,8 @@ async function saveProduct(id, body) {
     const productId = await withTransaction(async db => {
       const values = [
         p.code, p.categoryId, p.name, p.collection, p.year, p.description, p.price,
-        p.status, p.featured, p.cta, p.active, p.sortOrder
+        p.status, p.featured, p.cta, p.active, p.sortOrder,
+        p.discountPercent, p.discountStarts, p.discountEnds
       ];
 
       let result;
@@ -186,16 +213,18 @@ async function saveProduct(id, body) {
         result = await db.query(
           `UPDATE products SET code=$1, category_id=$2, name=$3, collection=$4, year=$5,
                   description=$6, price=$7, status=$8, featured=$9, cta=$10, active=$11,
-                  sort_order=$12, updated_at=now()
-            WHERE id=$13 RETURNING id`,
+                  sort_order=$12, discount_percent=$13, discount_starts=$14, discount_ends=$15,
+                  updated_at=now()
+            WHERE id=$16 RETURNING id`,
           [...values, id]
         );
         if (!result.rows[0]) throw new HttpError(404, 'El producto no existe.');
       } else {
         result = await db.query(
           `INSERT INTO products (code, category_id, name, collection, year, description, price,
-                                 status, featured, cta, active, sort_order)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id`,
+                                 status, featured, cta, active, sort_order,
+                                 discount_percent, discount_starts, discount_ends)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id`,
           values
         );
       }

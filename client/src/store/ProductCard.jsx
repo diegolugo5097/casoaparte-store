@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { formatPrice, imageUrl, statusClass } from '../lib/format.js';
+import { activeDiscount, imageUrl, statusClass } from '../lib/format.js';
+import PriceTag from './PriceTag.jsx';
 import { useReveal } from '../lib/reveal.jsx';
 
 export default function ProductCard({ product, onOpen, index = 0 }) {
   const [imageFailed, setImageFailed] = useState(false);
   const image = imageUrl(product.images?.[0]);
   const revealRef = useReveal();
+  const discount = activeDiscount(product);
 
   const open = () => onOpen(product);
 
@@ -37,7 +39,12 @@ export default function ProductCard({ product, onOpen, index = 0 }) {
 
         <div className="product-category">{product.category || 'Coleccionable'}</div>
 
-        {product.featured && <div className="featured-badge">Destacado</div>}
+        {(product.featured || discount) && (
+          <div className="card-badges">
+            {discount && <div className="discount-badge">-{discount.percent}%</div>}
+            {product.featured && <div className="featured-badge">Destacado</div>}
+          </div>
+        )}
       </div>
 
       <div className="product-info">
@@ -49,7 +56,7 @@ export default function ProductCard({ product, onOpen, index = 0 }) {
 
         <div className="product-bottom">
           <div>
-            <div className="product-price">{formatPrice(product.price)}</div>
+            <PriceTag product={product} />
             <div className={`product-status ${statusClass(product.status)}`}>{product.status || 'Consultar'}</div>
           </div>
 

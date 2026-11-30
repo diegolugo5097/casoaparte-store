@@ -27,6 +27,10 @@ export const DEFAULT_SITE = {
   categoriesDescription:
     'Explora nuestras principales líneas de productos y descubre piezas para jugar, coleccionar o regalar.',
 
+  offersEyebrow: 'Por tiempo limitado',
+  offersTitle: 'Ofertas {que vuelan}.',
+  offersDescription: 'Piezas con descuento especial. Aprovecha antes de que se acabe el tiempo.',
+
   featuredEyebrow: 'Selección CasoAparte',
   featuredTitle: 'Destacados',
   featuredDescription: 'Una selección de productos que merecen estar al frente de la colección.',

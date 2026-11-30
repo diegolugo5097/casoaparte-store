@@ -72,3 +72,8 @@ CREATE TABLE IF NOT EXISTS faqs (
   sort_order INT NOT NULL DEFAULT 0,
   active     BOOLEAN NOT NULL DEFAULT TRUE
 );
+
+-- Descuentos por tiempo (v1.1)
+ALTER TABLE products ADD COLUMN IF NOT EXISTS discount_percent INT;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS discount_starts  TIMESTAMPTZ;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS discount_ends    TIMESTAMPTZ;

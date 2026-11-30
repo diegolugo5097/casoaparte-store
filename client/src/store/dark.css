@@ -1,0 +1,375 @@
+/* =========================================================
+   MODO NOCHE
+   Se activa con <html data-theme="dark">.
+========================================================= */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --blue: #3aa9f0;
+  --blue-dark: #8ab8ff;
+  --pink: #ff4d9d;
+
+  --black: #eef1f6;
+  --gray-900: #e4e7ec;
+  --gray-700: #b3bac6;
+  --gray-500: #8a93a3;
+  --gray-300: #353b48;
+  --gray-200: #272c37;
+  --gray-100: #1a1e27;
+
+  --white: #141821;
+  --off-white: #0d1016;
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] body {
+  background: var(--off-white);
+}
+
+/* ---------- Encabezado ---------- */
+
+[data-theme="dark"] .site-header {
+  background: rgba(13, 16, 22, 0.82);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .site-header.scrolled {
+  background: rgba(13, 16, 22, 0.94);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .brand span {
+  color: #e8eefc;
+}
+
+/* ---------- Portada ---------- */
+
+[data-theme="dark"] .hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(58, 169, 240, 0.16), transparent 32%),
+    radial-gradient(circle at 10% 80%, rgba(255, 77, 157, 0.12), transparent 30%),
+    var(--off-white);
+}
+
+[data-theme="dark"] .hero::before {
+  border-color: rgba(58, 169, 240, 0.08);
+}
+
+[data-theme="dark"] .hero::after {
+  border-color: rgba(255, 77, 157, 0.07);
+}
+
+[data-theme="dark"] .hero-placeholder {
+  background: rgba(26, 30, 39, 0.85);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .hero-kicker {
+  color: var(--blue-dark);
+}
+
+[data-theme="dark"] .hero-editorial-image {
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+}
+
+/* ---------- Secciones ---------- */
+
+[data-theme="dark"] .categories {
+  background: #10131a;
+}
+
+[data-theme="dark"] .category-card {
+  border-color: var(--gray-200);
+}
+
+[data-theme="dark"] .category-card::after {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 24, 33, 0.98) 18%,
+    rgba(20, 24, 33, 0.7) 63%,
+    rgba(20, 24, 33, 0.15) 100%
+  );
+}
+
+[data-theme="dark"] .category-number {
+  color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .featured-section {
+  background: linear-gradient(180deg, var(--off-white) 0%, #10131a 100%);
+}
+
+[data-theme="dark"] .products-section {
+  background: var(--off-white);
+}
+
+[data-theme="dark"] .offers-section {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 77, 157, 0.12), transparent 30%),
+    radial-gradient(circle at 5% 95%, rgba(255, 106, 61, 0.08), transparent 30%),
+    #10131a;
+}
+
+[data-theme="dark"] .store-section {
+  background:
+    radial-gradient(circle at 80% 30%, rgba(58, 169, 240, 0.18), transparent 45%),
+    #0f1d3d;
+}
+
+[data-theme="dark"] footer {
+  background: #080a0f;
+}
+
+/* ---------- Tarjetas de producto ---------- */
+
+[data-theme="dark"] .product-card {
+  border-color: var(--gray-200);
+}
+
+[data-theme="dark"] .product-card:hover {
+  border-color: rgba(58, 169, 240, 0.35);
+}
+
+[data-theme="dark"] .product-image {
+  background: #1d222c;
+}
+
+/* Las fotos con fondo blanco no encandilan tanto */
+[data-theme="dark"] .product-image img,
+[data-theme="dark"] .modal-main-image img,
+[data-theme="dark"] .modal-thumbnail img,
+[data-theme="dark"] .bot-product img {
+  filter: brightness(0.92);
+}
+
+[data-theme="dark"] .product-category {
+  background: rgba(13, 16, 22, 0.85);
+  color: #cfe0ff;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .product-image::after {
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
+}
+
+[data-theme="dark"] .status-available {
+  color: #4fd18b;
+}
+
+[data-theme="dark"] .price-old {
+  text-decoration-color: rgba(255, 77, 157, 0.8);
+}
+
+/* ---------- Filtros y buscador ---------- */
+
+[data-theme="dark"] .filter-btn {
+  background: var(--gray-100);
+  border-color: var(--gray-300);
+  color: var(--gray-700);
+}
+
+[data-theme="dark"] .filter-btn:hover {
+  color: white;
+}
+
+[data-theme="dark"] .filter-btn.active {
+  border-color: #2f6fe0;
+  background: #2f6fe0;
+  color: white;
+}
+
+[data-theme="dark"] .catalog-search input {
+  background: var(--gray-100);
+  border-color: var(--gray-300);
+  color: var(--black);
+}
+
+[data-theme="dark"] .btn-secondary {
+  background: var(--gray-100);
+  border-color: var(--gray-300);
+}
+
+/* ---------- Modal ---------- */
+
+[data-theme="dark"] .modal {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+[data-theme="dark"] .modal-content {
+  background: var(--white);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .modal-gallery {
+  background: #10131a;
+}
+
+[data-theme="dark"] .modal-main-image,
+[data-theme="dark"] .modal-thumbnail {
+  background: #1d222c;
+}
+
+[data-theme="dark"] .modal-close {
+  background: rgba(26, 30, 39, 0.95);
+  border-color: var(--gray-300);
+  color: var(--gray-700);
+}
+
+[data-theme="dark"] .modal-sale-banner {
+  background: rgba(255, 77, 157, 0.08);
+}
+
+/* ---------- Bot ---------- */
+
+[data-theme="dark"] .bot-panel {
+  background: var(--white);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .bot-messages {
+  background: #0f1218;
+}
+
+[data-theme="dark"] .bot-bubble,
+[data-theme="dark"] .bot-product,
+[data-theme="dark"] .bot-chip {
+  background: var(--gray-100);
+  color: var(--black);
+}
+
+[data-theme="dark"] .bot-row.user .bot-bubble {
+  background: #2f6fe0;
+  color: white;
+}
+
+[data-theme="dark"] .bot-product {
+  border-color: var(--gray-300);
+}
+
+[data-theme="dark"] .bot-chip {
+  border-color: rgba(138, 184, 255, 0.3);
+  color: var(--blue-dark);
+}
+
+[data-theme="dark"] .bot-chip:hover {
+  background: #2f6fe0;
+  color: white;
+}
+
+[data-theme="dark"] .bot-chip.wa {
+  color: #4fd18b;
+}
+
+[data-theme="dark"] .bot-input {
+  background: var(--white);
+  border-top-color: var(--gray-200);
+}
+
+[data-theme="dark"] .bot-input input {
+  background: var(--gray-100);
+  border-color: var(--gray-300);
+  color: var(--black);
+}
+
+[data-theme="dark"] .bot-teaser {
+  background: var(--gray-100);
+  color: var(--black);
+}
+
+[data-theme="dark"] .bot-launcher img {
+  border-color: #141821;
+}
+
+/* =========================================================
+   BOTÓN SOL / LUNA
+========================================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gray-300);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--blue-dark);
+  transition: transform 0.3s var(--ease-spring, ease), border-color 0.3s ease, background 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(-12deg) scale(1.06);
+  border-color: var(--blue);
+}
+
+.theme-toggle svg {
+  position: absolute;
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease;
+}
+
+.theme-toggle .icon-sun {
+  color: #f5a524;
+}
+
+.theme-toggle .icon-moon {
+  color: #8ab8ff;
+}
+
+/* En modo claro se ve la luna (para pasar a noche); en oscuro, el sol. */
+.theme-toggle .icon-sun {
+  transform: translateY(140%) rotate(-90deg);
+  opacity: 0;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  transform: none;
+  opacity: 1;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  transform: translateY(-140%) rotate(90deg);
+  opacity: 0;
+}
+
+/* Transición circular (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Respaldo para navegadores sin View Transitions */
+.theme-fading,
+.theme-fading *,
+.theme-fading *::before,
+.theme-fading *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    fill 0.45s ease !important;
+}
+
+@media (max-width: 650px) {
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+}

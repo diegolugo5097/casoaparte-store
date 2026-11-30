@@ -36,6 +36,8 @@ export async function getProducts({ onlyActive = false, id = null } = {}) {
   const { rows } = await query(
     `SELECT p.id, p.code, p.name, p.collection, p.year, p.description, p.price, p.status,
             p.featured, p.cta, p.active, p.sort_order AS "sortOrder",
+            p.discount_percent AS "discountPercent", p.discount_starts AS "discountStarts",
+            p.discount_ends AS "discountEnds",
             p.category_id AS "categoryId", c.name AS category,
             COALESCE(
               array_agg(pi.image_id ORDER BY pi.position) FILTER (WHERE pi.image_id IS NOT NULL),
@@ -59,4 +61,19 @@ export async function getFaqs({ onlyActive = false } = {}) {
       ORDER BY sort_order, id`
   );
   return rows;
+}
+
+/** Devuelve el descuento vigente de un producto (o null). */
+export function activeDiscount(product, now = new Date()) {
+  const percent = Number(product.discountPercent);
+  const price = Number(product.price);
+  if (!percent || percent <= 0 || !price) return null;
+  if (product.discountStarts && new Date(product.discountStarts) > now) return null;
+  if (product.discountEnds && new Date(product.discountEnds) <= now) return null;
+  return {
+    percent,
+    endsAt: product.discountEnds || null,
+    // Se redondea a la centena más cercana (ej. 84.150 → 84.200)
+    finalPrice: Math.round((price * (100 - percent)) / 100 / 100) * 100
+  };
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { answer } from '../lib/bot.js';
-import { formatPrice, imageUrl, whatsappLink } from '../lib/format.js';
+import { activeDiscount, finalPrice, formatPrice, imageUrl, whatsappLink } from '../lib/format.js';
 import { SendIcon } from './Icons.jsx';
 
 let messageId = 0;
@@ -113,6 +113,13 @@ export default function BotWidget({ site, faqs, products, categories, onOpenProd
           </button>
         )),
         <button key="search" className="bot-chip" onClick={askSearch}>🔎 Buscar un producto</button>,
+        ...(products.some(p => activeDiscount(p))
+          ? [
+              <button key="offers" className="bot-chip" onClick={() => send('Ver ofertas')}>
+                🔥 Ver ofertas
+              </button>
+            ]
+          : []),
         <button key="featured" className="bot-chip" onClick={showFeatured}>⭐ Ver destacados</button>,
         whatsappChip()
       ];
@@ -134,6 +141,20 @@ export default function BotWidget({ site, faqs, products, categories, onOpenProd
           }}
         >
           Ver los {chips.total} en el catálogo
+        </button>,
+        whatsappChip()
+      ];
+    } else if (chips.offers) {
+      items = [
+        <button
+          key="offers"
+          className="bot-chip"
+          onClick={() => {
+            onShowCategory('Ofertas');
+            setOpen(false);
+          }}
+        >
+          Ver las {chips.offers} ofertas
         </button>,
         whatsappChip()
       ];
@@ -230,7 +251,8 @@ export default function BotWidget({ site, faqs, products, categories, onOpenProd
                         <div>
                           <strong>{product.name}</strong>
                           <span>
-                            {formatPrice(product.price)} · {product.status}
+                            {activeDiscount(product) && <em className="bot-sale">-{activeDiscount(product).percent}%</em>}
+                            {formatPrice(finalPrice(product))} · {product.status}
                           </span>
                         </div>
                       </button>

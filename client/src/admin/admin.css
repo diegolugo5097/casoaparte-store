@@ -932,3 +932,49 @@ tr.inactive td {
     padding-right: 16px;
   }
 }
+
+/* ---------- Descuentos ---------- */
+
+.badge.discount-active {
+  background: #fdf2f8;
+  color: #c11574;
+}
+
+.badge.discount-scheduled {
+  background: #eff8ff;
+  color: #175cd3;
+}
+
+.badge.discount-expired {
+  background: #f2f4f7;
+  color: #667085;
+  text-decoration: line-through;
+}
+
+.discount-preview {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px dashed rgba(248, 49, 137, 0.4);
+  border-radius: 12px;
+  background: #fff7fb;
+}
+
+.discount-preview s {
+  color: var(--muted);
+}
+
+.discount-preview strong {
+  color: var(--pink);
+  font-size: 1.3rem;
+  letter-spacing: -0.03em;
+}
+
+.discount-preview span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+}

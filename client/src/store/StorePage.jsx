@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './store.css';
 import './animations.css';
+import './dark.css';
+import { useTheme } from '../lib/theme.js';
 import { Reveal } from '../lib/reveal.jsx';
 import { api } from '../lib/api.js';
-import { imageUrl, normalize, parseAccentText, whatsappLink } from '../lib/format.js';
+import { activeDiscount, imageUrl, normalize, parseAccentText, whatsappLink } from '../lib/format.js';
 import ProductCard from './ProductCard.jsx';
 import ProductModal from './ProductModal.jsx';
 import BotWidget from './BotWidget.jsx';
 import { SearchIcon, WhatsAppIcon } from './Icons.jsx';
 
 const PAGE_SIZE = 24;
+const OFFERS = 'Ofertas';
 
 function AccentText({ value, animated = false }) {
   const lines = parseAccentText(value);
@@ -62,6 +65,7 @@ export default function StorePage() {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [selected, setSelected] = useState(null);
   const [scrolled, setScrolled] = useState(false);
+  const { theme, toggle: toggleTheme } = useTheme();
   const heroVisualRef = useRef(null);
 
   // Encabezado compacto al hacer scroll
@@ -144,11 +148,20 @@ export default function StorePage() {
   };
 
   const featured = useMemo(() => products.filter(p => p.featured), [products]);
+  const onSale = useMemo(
+    () =>
+      products
+        .filter(p => activeDiscount(p))
+        .sort((a, b) => activeDiscount(b).percent - activeDiscount(a).percent),
+    [products]
+  );
 
   const filtered = useMemo(() => {
     const terms = normalize(search).split(/\s+/).filter(Boolean);
     return products.filter(product => {
-      if (category !== 'Todos' && normalize(product.category) !== normalize(category)) return false;
+      if (category === OFFERS) {
+        if (!activeDiscount(product)) return false;
+      } else if (category !== 'Todos' && normalize(product.category) !== normalize(category)) return false;
       if (!terms.length) return true;
       const haystack = normalize(
         [product.name, product.collection, product.category, product.code, product.description].join(' ')
@@ -186,14 +199,42 @@ export default function StorePage() {
 
           <nav className="nav">
             <a href="#categorias">Colecciones</a>
+            {onSale.length > 0 && <a href="#ofertas">Ofertas</a>}
             {featured.length > 0 && <a href="#destacados">Destacados</a>}
             <a href="#catalogo">Catálogo</a>
             <a href="#tienda">La tienda</a>
           </nav>
 
-          <a href="#catalogo" className="header-cta">
-            Ver catálogo
-          </a>
+          <div className="header-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo noche'}
+              title={theme === 'dark' ? 'Modo claro' : 'Modo noche'}
+            >
+              <svg className="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+              </svg>
+              <svg
+                className="icon-sun"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+                <path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+              </svg>
+            </button>
+            <a href="#catalogo" className="header-cta">
+              Ver catálogo
+            </a>
+          </div>
         </div>
       </header>
 
@@ -262,6 +303,30 @@ export default function StorePage() {
           </div>
         </section>
 
+        {onSale.length > 0 && (
+          <section className="section offers-section" id="ofertas">
+            <div className="container">
+              <SectionHeader
+                eyebrow={site.offersEyebrow}
+                title={site.offersTitle}
+                description={site.offersDescription}
+              />
+              <div className="product-grid">
+                {onSale.slice(0, 8).map((product, index) => (
+                  <ProductCard key={product.id} product={product} index={index} onOpen={openProduct} />
+                ))}
+              </div>
+              {onSale.length > 8 && (
+                <div className="catalog-more">
+                  <button className="btn btn-secondary" onClick={() => filterCategory(OFFERS)}>
+                    Ver las {onSale.length} ofertas
+                  </button>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
         {featured.length > 0 && (
           <section className="section featured-section" id="destacados">
             <div className="container">
@@ -289,16 +354,16 @@ export default function StorePage() {
 
             <div className="catalog-toolbar">
               <div className="filter-group">
-                {['Todos', ...categories.map(c => c.name)].map(name => (
+                {['Todos', ...(onSale.length ? [OFFERS] : []), ...categories.map(c => c.name)].map(name => (
                   <button
                     key={name}
-                    className={`filter-btn${category === name ? ' active' : ''}`}
+                    className={`filter-btn${category === name ? ' active' : ''}${name === OFFERS ? ' filter-offers' : ''}`}
                     onClick={() => {
                       setCategory(name);
                       setVisible(PAGE_SIZE);
                     }}
                   >
-                    {name}
+                    {name === OFFERS ? `🔥 ${OFFERS}` : name}
                   </button>
                 ))}
               </div>

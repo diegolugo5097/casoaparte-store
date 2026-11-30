@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useAdmin } from './AdminApp.jsx';
+import { discountStatus } from './ProductsAdmin.jsx';
 
 export default function Dashboard() {
   const { data } = useAdmin();
@@ -10,12 +11,15 @@ export default function Dashboard() {
   const noPrice = active.filter(p => !p.price);
   const noCategory = products.filter(p => !p.categoryId);
   const featured = active.filter(p => p.featured);
+  const onSale = active.filter(p => discountStatus(p) === 'active');
+  const expired = products.filter(p => discountStatus(p) === 'expired');
 
   const todos = [
     [noImages.length, 'productos activos sin fotos', 'productos'],
     [noPrice.length, 'productos activos sin precio (se muestran como "Consultar")', 'productos'],
     [noCategory.length, 'productos sin categoría', 'productos'],
-    [categories.filter(c => !c.imageId).length, 'categorías sin imagen', 'categorias']
+    [categories.filter(c => !c.imageId).length, 'categorías sin imagen', 'categorias'],
+    [expired.length, 'descuentos vencidos (ya no se muestran; puedes quitarlos o renovarlos)', 'productos']
   ].filter(([count]) => count > 0);
 
   return (
@@ -40,8 +44,8 @@ export default function Dashboard() {
           <strong>{featured.length}</strong>
         </div>
         <div className="stat">
-          <span>Categorías</span>
-          <strong>{categories.length}</strong>
+          <span>En oferta</span>
+          <strong style={{ color: onSale.length ? 'var(--pink)' : undefined }}>{onSale.length}</strong>
         </div>
         <div className="stat">
           <span>Preguntas del bot</span>

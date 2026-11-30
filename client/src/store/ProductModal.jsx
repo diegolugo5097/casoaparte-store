@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import PriceTag from './PriceTag.jsx';
 import {
-  formatPrice,
+  activeDiscount,
+  formatDate,
   imageUrl,
   productWhatsappMessage,
   statusClass,
@@ -79,7 +81,16 @@ export default function ProductModal({ product, whatsappNumber, onClose }) {
               {product.description || 'Consulta los detalles de este producto.'}
             </p>
 
-            <div className="modal-price">{formatPrice(product.price)}</div>
+            {activeDiscount(product) && (
+              <div className="modal-sale-banner">
+                <span>-{activeDiscount(product).percent}%</span>
+                {activeDiscount(product).endsAt
+                  ? `Descuento válido hasta el ${formatDate(activeDiscount(product).endsAt)}`
+                  : 'Descuento por tiempo limitado'}
+              </div>
+            )}
+
+            <PriceTag product={product} size="modal" />
 
             <div className="modal-actions">
               <a className="btn btn-whatsapp" href={link} target="_blank" rel="noopener noreferrer">
