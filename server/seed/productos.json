@@ -1,0 +1,1051 @@
+[
+ {
+  "code": "BAN001",
+  "category": "Bandai",
+  "name": "Catan Big Box",
+  "collection": "Devir",
+  "year": 2025,
+  "description": "¡Descubre Catan en una edición especial para compartir grandes partidas! Catan Big Box reúne el clásico juego de comercio, exploración y construcción de asentamientos con contenido adicional para ampliar la experiencia. Recolecta recursos, negocia con tus rivales y desarrolla tus rutas para convertirte en el líder de la isla. Una excelente opción para quienes quieren disfrutar Catan con más posibilidades de juego.",
+  "price": null,
+  "status": "Nuevo",
+  "featured": true,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 10,
+  "images": [
+   "BAN001_1.webp",
+   "BAN001_2.webp",
+   "BAN001_3.webp",
+   "BAN001_4.webp"
+  ]
+ },
+ {
+  "code": "BAN002",
+  "category": "Bandai",
+  "name": "Ethnos: 2nd Edición",
+  "collection": "Edge Entertainment",
+  "year": 2025,
+  "description": "¡Conquista territorios y reúne los clanes de Ethnos! En este juego de estrategia, deberás formar alianzas entre diferentes pueblos fantásticos y aprovechar sus habilidades especiales para dominar las seis regiones del tablero. Cada combinación de personajes abre nuevas posibilidades tácticas. ¿Tendrás lo necesario para convertirte en el próximo emperador? Una propuesta ideal para quienes disfrutan la estrategia y el control de áreas.",
+  "price": 400000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 20,
+  "images": [
+   "BAN002_1.webp",
+   "BAN002_2.webp",
+   "BAN002_3.webp",
+   "BAN002_4.webp"
+  ]
+ },
+ {
+  "code": "BAN003",
+  "category": "Bandai",
+  "name": "Flip 7: Venganza",
+  "collection": "Mercurio",
+  "year": 2026,
+  "description": "¡La suerte puede cambiarlo todo en Flip 7: Venganza! Una versión más impredecible y competitiva del popular juego de cartas, donde deberás arriesgarte a conseguir puntos sin repetir números, mientras aprovechas cartas especiales para alterar los planes de tus contrincantes. ¿Te retirarás a tiempo o intentarás conseguir una carta más? Perfecto para animar reuniones y poner a prueba tu audacia.",
+  "price": null,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 30,
+  "images": [
+   "BAN003_1.webp",
+   "BAN003_2.webp",
+   "BAN003_3.webp",
+   "BAN003_4.webp"
+  ]
+ },
+ {
+  "code": "BAN004",
+  "category": "Bandai",
+  "name": "Horizons (Imperium: Horizons)",
+  "collection": "Devir",
+  "year": 2025,
+  "description": "Explora nuevos horizontes con este juego de mesa de temática aventurera. Una propuesta para quienes disfrutan descubrir mundos, tomar decisiones y compartir experiencias alrededor del tablero. Su título invita a descubrir una nueva aventura en cada partida. Consulta la edición y sus componentes para conocer todos los detalles de esta versión.",
+  "price": 135000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 40,
+  "images": []
+ },
+ {
+  "code": "BAN005",
+  "category": "Bandai",
+  "name": "Jetpack Joyride: Escapa del Laboratorio",
+  "collection": "Ludonova",
+  "year": 2019,
+  "description": "¡Prepárate para una fuga a toda velocidad! Jetpack Joyride: Escapa del Laboratorio lleva al tablero la emoción del videojuego original, con desafíos de movimiento y planificación en una carrera por escapar de un laboratorio lleno de obstáculos. Aprovecha tus oportunidades, encuentra el mejor recorrido y trata de llegar antes que tus rivales. Una opción ideal para quienes disfrutan los juegos dinámicos y las experiencias de competencia.",
+  "price": 120000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 50,
+  "images": [
+   "BAN005_1.webp",
+   "BAN005_2.webp",
+   "BAN005_3.webp",
+   "BAN005_4.webp"
+  ]
+ },
+ {
+  "code": "BAN006",
+  "category": "Bandai",
+  "name": "Kingz",
+  "collection": "Ankama",
+  "year": 2017,
+  "description": "¡La corona está en juego! Kingz propone una experiencia de competencia y estrategia en la que cada decisión puede acercarte a la victoria. Un título para quienes disfrutan los desafíos de mesa, la interacción entre jugadores y las partidas donde hay que pensar cada movimiento. Una alternativa interesante para descubrir algo diferente en tu próxima noche de juegos.",
+  "price": 120000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 60,
+  "images": [
+   "BAN006_1.webp",
+   "BAN006_2.webp",
+   "BAN006_3.webp"
+  ]
+ },
+ {
+  "code": "BAN007",
+  "category": "Bandai",
+  "name": "Little Tavern",
+  "collection": "Repos Production",
+  "year": 2024,
+  "description": "¡Bienvenido a Little Tavern, donde cada mesa es una oportunidad para hacer negocios! En esta divertida propuesta de ambientación medieval, tendrás que gestionar tus cartas, aprovechar las situaciones que aparecen y sacar ventaja de las interacciones con los demás jugadores. Con humor, sorpresas y decisiones arriesgadas, cada ronda puede cambiar el rumbo de la partida. ¿Quién conseguirá salir mejor parado de la taberna?",
+  "price": 120000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 70,
+  "images": [
+   "BAN007_1.webp",
+   "BAN007_2.webp",
+   "BAN007_3.webp",
+   "BAN007_4.webp"
+  ]
+ },
+ {
+  "code": "BAN008",
+  "category": "Bandai",
+  "name": "Little Town",
+  "collection": "TCG Factory",
+  "year": 2017,
+  "description": "Construye la ciudad de tus sueños en Little Town. Recolecta recursos, coloca estratégicamente a tus trabajadores y levanta edificios que te permitirán obtener nuevas ventajas durante la partida. Cada construcción puede beneficiar a quien sepa aprovecharla, así que tendrás que planificar bien tus movimientos. Un juego accesible, táctico y perfecto para disfrutar en familia o con amigos.",
+  "price": 140000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 80,
+  "images": [
+   "BAN008_1.webp",
+   "BAN008_2.webp",
+   "BAN008_3.webp",
+   "BAN008_4.webp"
+  ]
+ },
+ {
+  "code": "BAN009",
+  "category": "Bandai",
+  "name": "Luz",
+  "collection": "TCG Factory",
+  "year": 2025,
+  "description": "¡Deja que la luz y el color se conviertan en tu estrategia! En LUZ, los jugadores compiten creando espectaculares vitrales mientras intentan anticipar las cartas y las decisiones de sus rivales. Una propuesta de cartas que combina deducción, apuestas y planificación, acompañada de una presentación visual inspirada en el arte de los vitrales. Ideal para quienes buscan un juego diferente, elegante y lleno de decisiones.",
+  "price": 120000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 90,
+  "images": [
+   "BAN009_1.webp",
+   "BAN009_2.webp",
+   "BAN009_3.webp",
+   "BAN009_4.webp"
+  ]
+ },
+ {
+  "code": "BAN010",
+  "category": "Bandai",
+  "name": "Mayhem: Teen Titans GO!",
+  "collection": "CMON",
+  "year": 2023,
+  "description": "¡Los Jóvenes Titanes están listos para desatar el caos! En Mayhem: Teen Titans GO!, los jugadores toman el control de personajes como Robin, Raven, Starfire y Cyborg para completar misiones, enfrentarse entre sí y conseguir puntos de victoria. Incluye miniaturas de los protagonistas y habilidades propias de cada héroe. Una excelente propuesta para los seguidores de la serie y quienes disfrutan los juegos de enfrentamiento.",
+  "price": 300000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 100,
+  "images": [
+   "BAN010_1.webp",
+   "BAN010_2.webp",
+   "BAN010_3.webp",
+   "BAN010_4.webp"
+  ]
+ },
+ {
+  "code": "BAN011",
+  "category": "Bandai",
+  "name": "Noria",
+  "collection": "SD Games",
+  "year": 2017,
+  "description": "¡Construye un imperio en las ciudades flotantes de Noria! En este juego de estrategia económica, deberás desarrollar tus recursos, gestionar tus cartas y construir motores de acciones que te permitan expandir tu influencia. Sus mecanismos de planificación ofrecen un desafío interesante para quienes disfrutan optimizar sus decisiones y desarrollar estrategias a largo plazo. Una aventura de gestión en un fascinante mundo fantástico.",
+  "price": 400000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 110,
+  "images": [
+   "BAN011_1.webp",
+   "BAN011_2.webp",
+   "BAN011_3.webp",
+   "BAN011_4.webp"
+  ]
+ },
+ {
+  "code": "BAN012",
+  "category": "Bandai",
+  "name": "Petrichor",
+  "collection": "Edge Entertainment",
+  "year": 2018,
+  "description": "La lluvia puede cambiarlo todo en Petrichor. En este original juego de estrategia, los jugadores controlan las condiciones climáticas para influir en el crecimiento de las plantas y competir por el dominio de los campos. Gestiona las nubes, provoca lluvias en el momento adecuado y aprovecha cada oportunidad para conseguir puntos. Una propuesta temática y estratégica para quienes buscan experiencias de juego poco convencionales.",
+  "price": 300000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 120,
+  "images": [
+   "BAN012_1.webp",
+   "BAN012_2.webp",
+   "BAN012_3.webp",
+   "BAN012_4.webp"
+  ]
+ },
+ {
+  "code": "BAN013",
+  "category": "Bandai",
+  "name": "Pocket Invaders",
+  "collection": "SD Games",
+  "year": 2016,
+  "description": "¡La batalla espacial cabe en tu mesa! Pocket Invaders enfrenta a dos civilizaciones en una guerra de flotas donde la estrategia y el azar se combinan para decidir el destino de cada planeta. Maniobra tus naves, amplía tus posibilidades y calcula tus movimientos para superar a tu oponente. Su formato compacto lo convierte en una excelente alternativa para partidas rápidas con sabor a ciencia ficción retro.",
+  "price": 60000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 130,
+  "images": [
+   "BAN013_1.webp",
+   "BAN013_2.webp",
+   "BAN013_3.webp",
+   "BAN013_4.webp"
+  ]
+ },
+ {
+  "code": "BAN014",
+  "category": "Bandai",
+  "name": "Rauha",
+  "collection": "Maldito Games",
+  "year": 2023,
+  "description": "Devuelve la vida a un planeta olvidado en Rauha. Asume el papel de un chamán encargado de transformar un mundo estéril en un ecosistema lleno de vida. Desarrolla tu entorno, combina las habilidades de tus elementos y aprovecha las oportunidades para generar energía vital. Un juego de estrategia con una temática fantástica y una atractiva propuesta visual, ideal para quienes disfrutan construir y optimizar su propio mundo.",
+  "price": 300000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 140,
+  "images": [
+   "BAN014_1.webp",
+   "BAN014_2.webp",
+   "BAN014_3.webp",
+   "BAN014_4.webp"
+  ]
+ },
+ {
+  "code": "BAN015",
+  "category": "Bandai",
+  "name": "Rising for the Throne",
+  "collection": "Txarli Factory",
+  "year": 2018,
+  "description": "¡El trono está esperando a su próximo gobernante! Rising for the Throne propone una experiencia de competencia ambientada en la lucha por el poder, donde tendrás que tomar decisiones para acercarte a la victoria y superar a tus adversarios. Una alternativa para quienes disfrutan los juegos de temática fantástica y los desafíos de mesa. Consulta la edición para conocer sus componentes y mecánicas específicas.",
+  "price": 80000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 150,
+  "images": [
+   "BAN015_1.webp",
+   "BAN015_2.webp",
+   "BAN015_3.webp",
+   "BAN015_4.webp"
+  ]
+ },
+ {
+  "code": "BAN016",
+  "category": "Bandai",
+  "name": "Snow Time",
+  "collection": "Lui-même",
+  "year": 2018,
+  "description": "¡La competencia invernal está por comenzar! En Snow Time, los jugadores representan a niños que trepan un árbol para conseguir frutas, anticipándose a los movimientos de sus rivales y evitando caer en sus trampas. Combina planificación, faroleo y enfrentamientos inesperados en una divertida competencia por conseguir puntos. ¿Sabrás elegir la rama correcta antes que los demás?",
+  "price": 120000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 160,
+  "images": [
+   "BAN016_1.webp",
+   "BAN016_2.webp",
+   "BAN016_3.webp",
+   "BAN016_4.webp"
+  ]
+ },
+ {
+  "code": "BAN017",
+  "category": "Bandai",
+  "name": "Sunrise Lane",
+  "collection": "Horrible Guild",
+  "year": 2023,
+  "description": "¡Construye el vecindario más prestigioso! En Sunrise Lane asumirás el papel de una empresa constructora que busca desarrollar la mejor zona residencial. Utiliza tus cartas para levantar edificios, conseguir ubicaciones estratégicas y competir por los mejores espacios del tablero. Sus reglas accesibles esconden decisiones tácticas muy interesantes. Una excelente opción para disfrutar de la construcción y la estrategia con amigos o familia.",
+  "price": 120000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 170,
+  "images": [
+   "BAN017_1.webp",
+   "BAN017_2.webp",
+   "BAN017_3.webp",
+   "BAN017_4.webp"
+  ]
+ },
+ {
+  "code": "BAN018",
+  "category": "Bandai",
+  "name": "TonTon",
+  "collection": "Mercurio",
+  "year": 2018,
+  "description": "¡Las cartas nunca cuentan toda la historia! TonTon es un juego de cartas en el que tendrás que administrar tu mano, decidir qué cartas conservar y elegir el momento adecuado para jugarlas, descartarlas o intercambiarlas. Anticiparse a los demás será fundamental para conseguir ventaja en cada ronda. Una propuesta dinámica y accesible para quienes disfrutan los juegos de cartas con interacción y decisiones constantes.",
+  "price": 100000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 180,
+  "images": []
+ },
+ {
+  "code": "BAN019",
+  "category": "Bandai",
+  "name": "Wingspan",
+  "collection": "Maldito Games",
+  "year": 2019,
+  "description": "¡Conviértete en un experto observador de aves! Wingspan es un reconocido juego de estrategia en el que competirás por atraer las especies más interesantes a tus reservas naturales. Descubre aves, consigue alimento, coloca huevos y desarrolla combinaciones de habilidades que harán crecer tu ecosistema. Destaca por sus ilustraciones inspiradas en especies reales y su atractiva presentación. Una experiencia ideal para amantes de la naturaleza y los juegos de estrategia.",
+  "price": null,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 190,
+  "images": [
+   "BAN019_1.webp",
+   "BAN019_2.webp",
+   "BAN019_3.webp",
+   "BAN019_4.webp"
+  ]
+ },
+ {
+  "code": "DND001",
+  "category": "D&D",
+  "name": "Display Minis",
+  "collection": "Critical Role",
+  "year": 2025,
+  "description": "Explora el universo de Critical Role con estas miniaturas inspiradas en el rol fantástico. Una propuesta para aficionados a las aventuras de mesa, coleccionistas y amantes de los personajes de fantasía. Consulta el contenido exacto de esta presentación antes de comprar.",
+  "price": 35000,
+  "status": "Nuevo",
+  "featured": true,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 200,
+  "images": [
+   "DND001_1.webp",
+   "DND001_2.webp",
+   "DND001_3.webp",
+   "DND001_4.webp"
+  ]
+ },
+ {
+  "code": "DND002",
+  "category": "D&D",
+  "name": "D&D Water Cult Warrior",
+  "collection": null,
+  "year": null,
+  "description": "Incorpora un nuevo adversario a tus aventuras de Dungeons & Dragons con Water Cult Warrior, una miniatura inspirada en los seguidores de los cultos elementales del agua. Ideal para representar encuentros, enemigos y desafíos dentro de tus campañas de rol. Una pieza que también puede complementar tu colección de miniaturas de fantasía.",
+  "price": 60000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 210,
+  "images": [
+   "DND002_1.webp",
+   "DND002_2.webp"
+  ]
+ },
+ {
+  "code": "DND003",
+  "category": "D&D",
+  "name": "D&D Shield Dwarf Fighter",
+  "collection": null,
+  "year": null,
+  "description": "Añade un combatiente enano a tus escenarios de Dungeons & Dragons con Shield Dwarf Fighter. Esta miniatura representa a un guerrero enano equipado para el combate y es perfecta para dar vida a encuentros, personajes y aventuras de fantasía. Una incorporación interesante tanto para directores de juego como para coleccionistas de miniaturas.",
+  "price": 60000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 220,
+  "images": []
+ },
+ {
+  "code": "DND004",
+  "category": "D&D",
+  "name": "Juego de Dados",
+  "collection": "Producto propio",
+  "year": null,
+  "description": "Lleva tus partidas de rol al siguiente nivel con este set de 7 dados de resina. Un accesorio esencial para lanzar tus pruebas, resolver desafíos y acompañar las decisiones de tus personajes. Ideal para completar tu equipo de juego o renovar tus dados de aventura.",
+  "price": 7000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 230,
+  "images": []
+ },
+ {
+  "code": "KM001",
+  "category": "Krosmaster",
+  "name": "Hermandad del Tofu",
+  "collection": "Season 1",
+  "year": 2013,
+  "description": "¡Reúne a los héroes más queridos de Wakfu! Hermandad del Tofu trae al universo de Krosmaster a los protagonistas de esta emblemática agrupación, reconocida por sus aventuras en el Mundo de los Doce. Una propuesta especialmente atractiva para seguidores de la serie animada y coleccionistas que quieren reunir a sus personajes favoritos en miniatura.",
+  "price": 300000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 240,
+  "images": [
+   "KM001_1.webp",
+   "KM001_2.webp",
+   "KM001_3.webp",
+   "KM001_4.webp"
+  ]
+ },
+ {
+  "code": "KM002",
+  "category": "Krosmaster",
+  "name": "Dark heroes",
+  "collection": "Season 3",
+  "year": 2014,
+  "description": "Explora el lado más oscuro del Mundo de los Doce con Dark Heroes, una propuesta de Krosmaster para quienes disfrutan los personajes de estética sombría y los enfrentamientos estratégicos. Una incorporación interesante para ampliar tu colección y descubrir otras facetas del universo Dofus y Wakfu.",
+  "price": 300000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 250,
+  "images": [
+   "KM002_1.webp",
+   "KM002_2.webp",
+   "KM002_3.webp",
+   "KM002_4.webp"
+  ]
+ },
+ {
+  "code": "KM003",
+  "category": "Krosmaster",
+  "name": "Duel Pack #1 Amakna",
+  "collection": "Season 1",
+  "year": 2013,
+  "description": "¡Lleva los enfrentamientos de Krosmaster a una nueva escala! Duel Pack #1: Amakna propone una experiencia de combate centrada en los enfrentamientos entre personajes, con una ambientación inspirada en esta emblemática región del Mundo de los Doce. Ideal para quienes buscan ampliar sus opciones de juego y disfrutar nuevos duelos estratégicos.",
+  "price": 150000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 260,
+  "images": [
+   "KM003_1.webp",
+   "KM003_2.webp",
+   "KM003_3.webp",
+   "KM003_4.webp"
+  ]
+ },
+ {
+  "code": "KM004",
+  "category": "Krosmaster",
+  "name": "Duel Pack #2 Nidas",
+  "collection": "Season 2",
+  "year": 2014,
+  "description": "¡Los duelos continúan con Nidas! Duel Pack #2 presenta una nueva propuesta de enfrentamiento dentro del universo Krosmaster, con una ambientación vinculada a Nidas y sus aventuras en el Mundo de los Doce. Una opción para ampliar tu colección de productos Krosmaster y descubrir nuevas posibilidades de combate.",
+  "price": 150000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 270,
+  "images": [
+   "KM004_1.webp",
+   "KM004_2.webp",
+   "KM004_3.webp",
+   "KM004_4.webp"
+  ]
+ },
+ {
+  "code": "KM005",
+  "category": "Krosmaster",
+  "name": "Krosmaster Frigost",
+  "collection": "Season 1",
+  "year": 2013,
+  "description": "¡Lleva tus batallas hasta las tierras heladas de Frigost! Esta expansión de Krosmaster amplía la experiencia del juego con una ambientación inspirada en una de las regiones más reconocibles del universo Dofus. Una pieza atractiva para jugadores que quieren explorar nuevos escenarios y para coleccionistas que buscan ampliar su repertorio de productos Krosmaster.",
+  "price": 200000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 280,
+  "images": [
+   "KM005_1.webp",
+   "KM005_2.webp",
+   "KM005_3.webp",
+   "KM005_4.webp"
+  ]
+ },
+ {
+  "code": "KM006",
+  "category": "Krosmaster",
+  "name": "Krosmaster Quest",
+  "collection": "Season 3",
+  "year": 2015,
+  "description": "¡Vive una aventura más allá de las batallas tradicionales! Krosmaster Quest lleva el universo del Mundo de los Doce a una experiencia de aventura cooperativa, donde los jugadores exploran escenarios, afrontan desafíos y se enfrentan a enemigos. Una propuesta ideal para quienes quieren disfrutar de Krosmaster desde una perspectiva diferente y vivir nuevas historias con sus personajes.",
+  "price": 400000,
+  "status": "Nuevo",
+  "featured": true,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 290,
+  "images": []
+ },
+ {
+  "code": "KM007",
+  "category": "Krosmaster",
+  "name": "Rey Stropajo-alt card",
+  "collection": "Individuales",
+  "year": 2016,
+  "description": "Añade a Rey Stropajo a tu colección de Krosmaster. Esta figura individual destaca por su identidad dentro del imaginario fantástico del Mundo de los Doce y se presenta en versión AltCard en español. Ideal para coleccionistas que buscan completar personajes y reunir piezas de distintas temporadas.",
+  "price": 50000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "¡Arma tu colección ya!",
+  "active": true,
+  "sort_order": 300,
+  "images": [
+   "KM007_1.webp",
+   "KM007_2.webp",
+   "KM007_3.webp",
+   "KM007_4.webp"
+  ]
+ },
+ {
+  "code": "KM008",
+  "category": "Krosmaster",
+  "name": "Chafer de Elite-alt card",
+  "collection": "Individuales",
+  "year": 2016,
+  "description": "Completa tu colección de Krosmaster con Chafer de Élite, una figura individual inspirada en los guerreros esqueléticos del Mundo de los Doce. Su estética de combatiente fantástico aporta variedad a una vitrina temática y permite reunir personajes más allá de los héroes tradicionales. Versión AltCard en español.",
+  "price": 50000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "¡Arma tu colección ya!",
+  "active": true,
+  "sort_order": 310,
+  "images": [
+   "KM008_1.webp",
+   "KM008_2.webp",
+   "KM008_3.webp",
+   "KM008_4.webp"
+  ]
+ },
+ {
+  "code": "KM009",
+  "category": "Krosmaster",
+  "name": "Krosmaster: Arena – Season 4: Cemetery Park",
+  "collection": "season 4",
+  "year": 2016,
+  "description": "Adéntrate en Cemetery Park, la cuarta temporada de Krosmaster Arena, con blind boxes que pueden revelar chafers, monjes, vampiros y otras criaturas de ambientación oscura. Producto en español. Si buscas abrir sobres sorpresa o completar una colección, consulta la disponibilidad de unidades y del exhibidor sellado.",
+  "price": 50000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 320,
+  "images": [
+   "KM009_1.webp",
+   "KM009_2.webp",
+   "KM009_3.webp",
+   "KM009_4.webp"
+  ]
+ },
+ {
+  "code": "KM010",
+  "category": "Krosmaster",
+  "name": "Promo Phaeris Devastated",
+  "collection": "Season 2",
+  "year": 2014,
+  "description": "¡El dragón Phaeris muestra su lado más devastador! Esta figura promocional de Krosmaster presenta una versión alternativa del personaje, especialmente atractiva para los seguidores del universo Wakfu y Dofus. Una pieza para coleccionistas que buscan promociones y variantes de personajes para dar mayor personalidad a su vitrina.",
+  "price": 75000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 330,
+  "images": [
+   "KM010_1.webp",
+   "KM010_2.webp",
+   "KM010_3.webp",
+   "KM010_4.webp"
+  ]
+ },
+ {
+  "code": "KM011",
+  "category": "Krosmaster",
+  "name": "Promo Cleophee",
+  "collection": "Season 2",
+  "year": 2014,
+  "description": "Añade a Cleophee a tu colección de Krosmaster. Esta figura promocional representa a uno de los personajes vinculados al universo de Wakfu y la Hermandad del Tofu. Una pieza interesante para seguidores de la serie animada y coleccionistas que buscan reunir versiones promocionales de sus personajes favoritos.",
+  "price": 60000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 340,
+  "images": [
+   "KM011_1.webp",
+   "KM011_2.webp",
+   "KM011_3.webp",
+   "KM011_4.webp"
+  ]
+ },
+ {
+  "code": "KM012",
+  "category": "Krosmaster",
+  "name": "Joris",
+  "collection": "Individuales",
+  "year": 2015,
+  "description": "Joris, el pequeño y enigmático personaje del universo Wakfu, también tiene su lugar en Krosmaster. Esta figura individual en inglés es una alternativa para coleccionistas que siguen las historias de Dofus y Wakfu y quieren ampliar su vitrina con personajes del universo animado.",
+  "price": 45000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 350,
+  "images": [
+   "KM012_1.webp",
+   "KM012_2.webp",
+   "KM012_3.webp",
+   "KM012_4.webp"
+  ]
+ },
+ {
+  "code": "KM013",
+  "category": "Krosmaster",
+  "name": "Promo Percedal Percylax (Tristecour)",
+  "collection": "Season 2",
+  "year": 2014,
+  "description": "¡Percedal llega con una identidad diferente! Esta figura promocional, identificada como Percedal Percylax (Tristecour), es una pieza de interés para los seguidores de Wakfu y Krosmaster. Una oportunidad para ampliar tu colección con una variante promocional de uno de los personajes más reconocibles del universo del Mundo de los Doce.",
+  "price": 75000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 360,
+  "images": [
+   "KM013_1.webp",
+   "KM013_2.webp",
+   "KM013_3.webp",
+   "KM013_4.webp"
+  ]
+ },
+ {
+  "code": "KM018",
+  "category": "Krosmaster",
+  "name": "Qilby",
+  "collection": "Individuales",
+  "year": 2014,
+  "description": "Qilby, personaje Selatrop del universo Wakfu, destaca por su relevancia dentro de la historia de los Selatrops y su conexión con los misterios del Mundo de los Doce. Esta figura individual en inglés es una pieza de interés para seguidores de la serie y coleccionistas de Krosmaster.",
+  "price": 70000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 370,
+  "images": [
+   "KM018_1.webp",
+   "KM018_2.webp",
+   "KM018_3.webp",
+   "KM018_4.webp"
+  ]
+ },
+ {
+  "code": "KM022",
+  "category": "Krosmaster",
+  "name": "Djaul",
+  "collection": "Individuales",
+  "year": 2015,
+  "description": "Djaul, una figura ligada al imaginario oscuro de Dofus, aporta un personaje de gran presencia temática a tu colección de Krosmaster. Su diseño resulta especialmente interesante para quienes prefieren los personajes con una identidad más sombría dentro del Mundo de los Doce. Edición en inglés.",
+  "price": 35000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 380,
+  "images": [
+   "KM022_1.webp",
+   "KM022_2.webp",
+   "KM022_3.webp",
+   "KM022_4.webp"
+  ]
+ },
+ {
+  "code": "KM026",
+  "category": "Krosmaster",
+  "name": "Katar",
+  "collection": "Individuales",
+  "year": 2015,
+  "description": "Katar, personaje de la clase Sacrógrito, se suma a la colección de Krosmaster con una propuesta visual ligada al combate. Esta figura individual en inglés es una opción para aficionados que buscan reunir personajes de distintas clases y ampliar su selección de piezas del universo Dofus.",
+  "price": 45000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 390,
+  "images": [
+   "KM026_1.webp",
+   "KM026_2.webp",
+   "KM026_3.webp",
+   "KM026_4.webp"
+  ]
+ },
+ {
+  "code": "KM030",
+  "category": "Krosmaster",
+  "name": "Poochan",
+  "collection": "Individuales",
+  "year": 2014,
+  "description": "Poochan, de la clase Pandawa, es una figura individual de Krosmaster vinculada al universo de Dofus. Una opción para coleccionistas que desean reunir personajes de distintas clases y ampliar sus posibilidades de exhibición. Edición en inglés.",
+  "price": 35000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 400,
+  "images": [
+   "KM030_1.webp",
+   "KM030_2.webp",
+   "KM030_3.webp",
+   "KM030_4.webp"
+  ]
+ },
+ {
+  "code": "KM033",
+  "category": "Krosmaster",
+  "name": "Sara Fin",
+  "collection": "Individuales",
+  "year": 2014,
+  "description": "Sara Fin, de la clase Steamer, añade a tu colección un personaje vinculado a la estética tecnológica de Krosmaster. Figura individual en inglés, ideal para quienes disfrutan reunir distintas clases del Mundo de los Doce y dar más variedad a su colección de figuras.",
+  "price": 35000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 410,
+  "images": [
+   "KM033_1.webp",
+   "KM033_2.webp",
+   "KM033_3.webp",
+   "KM033_4.webp"
+  ]
+ },
+ {
+  "code": "KM034",
+  "category": "Krosmaster",
+  "name": "Henual",
+  "collection": "Individuales",
+  "year": 2014,
+  "description": "Henual, de la clase Xelor, representa la temática del tiempo asociada a esta clase dentro del universo Dofus. Esta figura individual de Krosmaster en inglés es una opción para coleccionistas que quieren completar su selección de personajes y reunir piezas con identidades visuales diferentes.",
+  "price": 35000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 420,
+  "images": [
+   "KM034_1.webp",
+   "KM034_2.webp",
+   "KM034_3.webp",
+   "KM034_4.webp"
+  ]
+ },
+ {
+  "code": "KM039",
+  "category": "Krosmaster",
+  "name": "Joven Ogrest Promo",
+  "collection": "Individuales",
+  "year": 2015,
+  "description": "Joven Ogrest Promo presenta a Ogrest en una etapa temprana de su historia dentro del universo Krosmoz. Esta figura promocional en inglés es una pieza de interés para seguidores de Dofus y Wakfu que desean reunir personajes relevantes de su mitología y ampliar su colección.",
+  "price": 55000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 430,
+  "images": [
+   "KM039_1.webp",
+   "KM039_2.webp",
+   "KM039_3.webp",
+   "KM039_4.webp"
+  ]
+ },
+ {
+  "code": "KM040",
+  "category": "Krosmaster",
+  "name": "Vlad Oscuro (Dofus – Krosmoz)",
+  "collection": "Amakna Toys",
+  "year": 2011,
+  "description": "Vlad Oscuro, figura de Amakna Toys inspirada en el universo Dofus y Krosmoz, destaca por su formato de exhibición de 15,5 cm de altura y su espada incluida. Con un peso indicado de 93 g con espada, es una pieza pensada para quienes buscan personajes del universo en un formato diferente al de las miniaturas de Krosmaster.",
+  "price": 350000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 440,
+  "images": [
+   "KM040_1.webp",
+   "KM040_2.webp",
+   "KM040_3.webp",
+   "KM040_4.webp"
+  ]
+ },
+ {
+  "code": "KM042",
+  "category": "Krosmaster",
+  "name": "Krosmaster: Arena – Season 6: Hermandad de los Olvidados",
+  "collection": "season 6",
+  "year": 2018,
+  "description": "Descubre la sexta temporada de Krosmaster Arena, centrada en la Hermandad de los Olvidados. Sus blind boxes permiten explorar personajes y facciones del Mundo de los Doce, con figuras relacionadas con Osamodas, Sram y Anutrof. Producto en español. Consulta existencias y disponibilidad de exhibidor sellado.",
+  "price": 50000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 450,
+  "images": [
+   "KM042_1.webp",
+   "KM042_2.webp",
+   "KM042_3.webp",
+   "KM042_4.webp"
+  ]
+ },
+ {
+  "code": "KM043",
+  "category": "Krosmaster",
+  "name": "Krosmaster: Arena – Season 3: Isla Piwata",
+  "collection": "season 3",
+  "year": 2015,
+  "description": "Adéntrate en la Isla Piwata con esta temporada de Krosmaster Arena, ambientada entre kaníbolas, piratas Piwata, dragohuevos y otros personajes del universo Dofus. Las blind boxes añaden la emoción de descubrir qué figura encontrarás. Producto en español; consulta la disponibilidad de unidades y del exhibidor sellado.",
+  "price": 60000,
+  "status": "Nuevo",
+  "featured": false,
+  "cta": "¡A Estrenar!",
+  "active": true,
+  "sort_order": 460,
+  "images": [
+   "KM043_1.webp",
+   "KM043_2.webp",
+   "KM043_3.webp",
+   "KM043_4.webp"
+  ]
+ },
+ {
+  "code": "KM044",
+  "category": "Krosmaster",
+  "name": "Elely",
+  "collection": "Individuales",
+  "year": 2018,
+  "description": "Elely, Yopuka de la sexta temporada de Krosmaster y miembro de la Hermandad del Tofu, es una figura individual vinculada al universo de Wakfu. Su diseño la convierte en una opción interesante para quienes siguen a los personajes de la serie y desean completar su colección. Edición en francés. Es un Hitazo",
+  "price": 145000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 470,
+  "images": [
+   "KM044_1.webp",
+   "KM044_2.webp",
+   "KM044_3.webp"
+  ]
+ },
+ {
+  "code": "KM048",
+  "category": "Krosmaster",
+  "name": "Anestesia",
+  "collection": "Individuales",
+  "year": 2018,
+  "description": "Anestesia, personaje de la clase Sram de la sexta temporada de Krosmaster, aporta una estética asociada a los asesinos y las sombras del Mundo de los Doce. Esta figura individual en francés es una opción para seguidores de Wakfu y coleccionistas que desean ampliar su selección de personajes.",
+  "price": 35000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 480,
+  "images": [
+   "KM048_1.webp",
+   "KM048_2.webp",
+   "KM048_3.webp"
+  ]
+ },
+ {
+  "code": "KM055",
+  "category": "Krosmaster",
+  "name": "Kivin",
+  "collection": "Individuales",
+  "year": 2014,
+  "description": "Kivin, personaje Selatrop del universo Krosmoz, es una figura individual de Krosmaster para seguidores de Dofus y Wakfu. Su edición en inglés permite ampliar tu colección con personajes vinculados a este universo fantástico. Una opción para completar tu vitrina y reunir figuras de distintas clases y temporadas.",
+  "price": 35000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 490,
+  "images": [
+   "KM055_1.webp",
+   "KM055_2.webp",
+   "KM055_3.webp",
+   "KM055_4.webp"
+  ]
+ },
+ {
+  "code": "KM056",
+  "category": "Krosmaster",
+  "name": "Lonyon",
+  "collection": "Individuales",
+  "year": 2014,
+  "description": "Lonyon, personaje de la clase Sram, forma parte de la colección de figuras individuales de Krosmaster inspiradas en el Mundo de los Doce. Su edición en inglés es una alternativa para coleccionistas que buscan ampliar su repertorio de personajes y reunir figuras con la estética sigilosa característica de los Sram.",
+  "price": 60000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 500,
+  "images": [
+   "KM056_1.webp",
+   "KM056_2.webp",
+   "KM056_3.webp",
+   "KM056_4.webp"
+  ]
+ },
+ {
+  "code": "KM057",
+  "category": "Krosmaster",
+  "name": "Toxina",
+  "collection": "Individuales",
+  "year": 2018,
+  "description": "Toxina, personaje de la clase Sram, es una figura individual de Krosmaster en francés. Su diseño se vincula con la identidad sigilosa de esta clase del universo Dofus y Wakfu. Una pieza para ampliar tu colección y reunir personajes de distintas temporadas del Mundo de los Doce.",
+  "price": 70000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 510,
+  "images": [
+   "KM057_1.webp",
+   "KM057_2.webp",
+   "KM057_3.webp"
+  ]
+ },
+ {
+  "code": "KM059",
+  "category": "Krosmaster",
+  "name": "Bud Bueyser",
+  "collection": "Individuales",
+  "year": 2016,
+  "description": "Bud Bueyser es una figura individual de Krosmaster perteneciente a la cuarta temporada (Season 4), representando a la clase Monje del Mundo de los Doce. Su edición en español la convierte en una pieza interesante para coleccionistas que buscan completar personajes de esta temporada y ampliar su colección del universo Dofus y Wakfu.",
+  "price": 35000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 520,
+  "images": [
+   "KM059_1.webp",
+   "KM059_2.webp",
+   "KM059_3.webp",
+   "KM059_4.webp"
+  ]
+ },
+ {
+  "code": "KM060",
+  "category": "Krosmaster",
+  "name": "Grimm Berruguen",
+  "collection": "Individuales",
+  "year": 2016,
+  "description": "Grimm Berruguen, personaje de la clase Monje de Krosmaster Season 4, es una figura individual inspirada en el universo del Mundo de los Doce. Una incorporación ideal para quienes desean reunir los personajes de esta temporada y dar mayor variedad a su colección. Edición en español.",
+  "price": 35000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 530,
+  "images": [
+   "KM060_1.webp",
+   "KM060_2.webp",
+   "KM060_3.webp",
+   "KM060_4.webp"
+  ]
+ },
+ {
+  "code": "KM061",
+  "category": "Krosmaster",
+  "name": "Gran Bayotoro",
+  "collection": "Individuales",
+  "year": 2016,
+  "description": "Gran Bayotoro, de la clase Monje, forma parte de la cuarta temporada de Krosmaster Arena. Esta figura individual en español es una opción para ampliar tu colección con personajes del Mundo de los Doce y completar tu selección de miniaturas de Season 4.",
+  "price": 35000,
+  "status": "Disponible",
+  "featured": false,
+  "cta": "Agregar al Carrito",
+  "active": true,
+  "sort_order": 540,
+  "images": [
+   "KM061_1.webp",
+   "KM061_2.webp",
+   "KM061_3.webp",
+   "KM061_4.webp"
+  ]
+ }
+]

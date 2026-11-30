@@ -1,0 +1,91 @@
+# CasoAparte Store
+
+Tienda-catálogo con **panel de administrador**, **WhatsApp** y **bot de ayuda** (Suertudo, el gato mascota).
+
+- **Frontend:** React 18 + Vite (sitio público en `/`, panel en `/admin`)
+- **Backend:** Node.js + Express
+- **Base de datos:** PostgreSQL (pensado para [Neon](https://neon.tech)); las fotos también se guardan ahí, optimizadas en WebP.
+
+La primera vez que arranca, el servidor crea las tablas e importa automáticamente el catálogo de la hoja
+`CASOAPARTE STORE _ CATÁLOGO.xlsx` (54 productos, 190 fotos, logo, imagen del hero, imágenes de categoría y la mascota).
+
+---
+
+## Ejecutar en local
+
+Requisitos: Node 20+ y un PostgreSQL (local o Neon).
+
+```bash
+cp .env.example .env        # y completa los valores
+npm install
+npm run build               # compila el frontend
+npm start                   # http://localhost:3000  ·  panel: http://localhost:3000/admin
+```
+
+Para desarrollar con recarga en caliente, en dos terminales:
+
+```bash
+npm run dev:server          # API en :3000
+npm run dev:client          # Vite en :5173 (redirige /api al :3000)
+```
+
+### Variables de entorno
+
+| Variable         | Para qué sirve                                                                 |
+|------------------|--------------------------------------------------------------------------------|
+| `DATABASE_URL`   | Cadena de conexión de PostgreSQL (Neon: *Connection string*, con `sslmode=require`). |
+| `JWT_SECRET`     | Texto largo y aleatorio para firmar las sesiones del panel.                    |
+| `ADMIN_EMAIL`    | Correo del primer administrador (solo se usa si no existe ninguno).            |
+| `ADMIN_PASSWORD` | Contraseña del primer administrador (mínimo 8 caracteres). Cámbiala luego desde el panel. |
+| `PORT`           | Opcional. Puerto del servidor (por defecto 3000).                              |
+
+---
+
+## Publicar en internet (Neon + Render)
+
+1. **Base de datos:** crea un proyecto en Neon y copia la *connection string*.
+2. **Código:** sube esta carpeta a un repositorio de GitHub (el `.gitignore` ya excluye `node_modules`, `dist` y `.env`).
+3. **Render:** *New → Blueprint* y elige el repositorio. Render lee `render.yaml` y te pedirá
+   `DATABASE_URL`, `ADMIN_EMAIL` y `ADMIN_PASSWORD` (`JWT_SECRET` se genera solo).
+   - Alternativa manual: *New → Web Service*, build `npm install && npm run build`, start `npm start`.
+4. Abre la URL de Render → `/admin`, entra con tu correo y cambia la contraseña en **Administradores**.
+
+> En el plan gratuito de Render el servicio se "duerme" tras 15 minutos sin visitas y la primera carga tarda unos segundos.
+> Las fotos no se pierden al redesplegar porque viven en la base de datos.
+
+---
+
+## Qué se puede administrar
+
+| Sección              | Qué hace                                                                                         |
+|----------------------|--------------------------------------------------------------------------------------------------|
+| **Resumen**          | Totales y pendientes (productos sin fotos, sin precio, categorías sin imagen).                   |
+| **Productos**        | Crear, editar, eliminar. Fotos: subir varias, arrastrar para ordenar, quitar. Cambios rápidos de estado, destacado y visibilidad desde la tabla. El código se sugiere solo (KM061 → KM062). |
+| **Categorías**       | Nombre, subtítulo, descripción, imagen de la tarjeta, orden y visibilidad.                       |
+| **Contenido**        | Logo, textos e imagen del hero, títulos de cada sección, bloque "La tienda", redes y pie de página. En los títulos: `{texto}` = azul, `[texto]` = rosado. |
+| **Bot y WhatsApp**   | Número de WhatsApp y mensaje inicial; nombre, saludo, avatar y textos del bot; preguntas frecuentes con palabras clave. |
+| **Administradores**  | Dar o quitar acceso a otras personas y cambiar tu contraseña.                                    |
+
+### Cómo responde el bot
+
+1. Si el mensaje coincide con las **palabras clave** de una pregunta frecuente → da esa respuesta.
+2. Si menciona un producto, personaje o colección → muestra hasta 4 productos (clic abre la ficha).
+3. Entiende "Krosmaster", "D&D", "juegos de mesa", "destacados", "barato/económico".
+4. Si no entiende → ofrece pasar a **WhatsApp** con la pregunta ya escrita.
+
+Todos los botones de consulta abren WhatsApp con el nombre, código, precio y estado del producto.
+Cada producto tiene un enlace compartible: `https://tu-dominio/?p=KM018`.
+
+---
+
+## Notas sobre la importación inicial
+
+- Los productos `BAN…` quedaron en la categoría **Bandai**.
+- `KM039` tenía `Activo = "Si"` (sin tilde): se importó como activo.
+- `KM030` tenía dos fotos `_4` y ninguna `_3`: `KM030_4.jpg` se tomó como foto 3. Revísalo en el panel.
+- Sin fotos: BAN004, BAN018, DND003, DND004, KM006 (KM006 es destacado).
+- Sin precio (se muestran como "Consultar"): BAN001, BAN003, BAN019.
+- La categoría Bandai no tiene imagen de tarjeta: súbela desde **Categorías**.
+- Las respuestas del bot sobre envíos y pagos son genéricas: ajústalas con tus condiciones reales.
+
+Para volver a cargar el catálogo original desde cero (**borra todo lo editado**): `npm run seed:force`.

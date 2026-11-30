@@ -1,0 +1,503 @@
+/* =========================================================
+   ANIMACIONES
+   Todas respetan "reducir movimiento" del sistema operativo.
+========================================================= */
+
+:root {
+  --ease-out: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- Aparecer al hacer scroll ---------- */
+
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.75s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.75s var(--ease-out) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal="up"] { transform: translateY(32px); }
+[data-reveal="left"] { transform: translateX(-40px); }
+[data-reveal="right"] { transform: translateX(40px); }
+[data-reveal="scale"] { transform: scale(0.92); }
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* La línea del eyebrow crece al aparecer */
+[data-reveal] .eyebrow::before {
+  width: 0;
+  transition: width 0.6s var(--ease-out) calc(var(--reveal-delay, 0ms) + 250ms);
+}
+
+[data-reveal].is-visible .eyebrow::before {
+  width: 24px;
+}
+
+/* Las tarjetas de producto van dentro de un contenedor que se anima,
+   así el efecto hover de la tarjeta no choca con la entrada. */
+.reveal-wrap {
+  display: flex;
+  min-width: 0;
+}
+
+.reveal-wrap > .product-card {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Encabezado ---------- */
+
+.site-header {
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.header-inner {
+  transition: min-height 0.3s var(--ease-out);
+}
+
+.site-header.scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 6px 24px rgba(20, 30, 45, 0.08);
+}
+
+.site-header.scrolled .header-inner {
+  min-height: 64px;
+}
+
+.brand-logo {
+  transition: transform 0.6s var(--ease-spring);
+}
+
+.brand:hover .brand-logo {
+  transform: rotate(-200deg) scale(1.08);
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--pink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Portada ---------- */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes line-up {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.85) rotate(-4deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes badge-in {
+  0% { opacity: 0; transform: scale(0.4) rotate(-20deg); }
+  70% { opacity: 1; transform: scale(1.08) rotate(6deg); }
+  100% { opacity: 1; transform: rotate(4deg); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(20deg); }
+  50% { transform: translate(-20px, 25px) rotate(35deg); }
+}
+
+.hero::before {
+  animation: drift 18s ease-in-out infinite;
+}
+
+.hero::after {
+  animation: drift 22s ease-in-out infinite reverse;
+}
+
+.hero-kicker {
+  animation: rise 0.7s var(--ease-out) both;
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.hero-line > span {
+  display: inline-block;
+  animation: line-up 0.9s var(--ease-out) both;
+  animation-delay: calc(150ms + var(--line, 0) * 130ms);
+}
+
+.hero-description {
+  animation: rise 0.8s var(--ease-out) 0.55s both;
+}
+
+.hero-actions {
+  animation: rise 0.8s var(--ease-out) 0.7s both;
+}
+
+.hero-visual {
+  perspective: 900px;
+}
+
+.hero-circle {
+  animation: pop-in 1s var(--ease-out) 0.2s both;
+}
+
+.hero-circle::before {
+  border-style: dashed;
+  animation: spin 40s linear infinite;
+}
+
+.hero-circle::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border: 1px dashed rgba(30, 151, 224, 0.22);
+  border-radius: 50%;
+  animation: spin-reverse 60s linear infinite;
+}
+
+/* Tarjeta de la figura: entrada + seguimiento suave del mouse */
+.hero-placeholder {
+  animation: pop-in 0.9s var(--ease-spring) 0.35s both;
+  transform: rotateY(calc(var(--mx, 0) * 10deg)) rotateX(calc(var(--my, 0) * -10deg))
+    translate3d(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 10px), 0);
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease;
+}
+
+.hero-visual:hover .hero-placeholder {
+  box-shadow: 0 25px 60px rgba(30, 76, 158, 0.18);
+}
+
+.hero-editorial-image {
+  animation: float-y 5s ease-in-out 1.3s infinite;
+  filter: drop-shadow(0 18px 18px rgba(20, 30, 45, 0.18));
+}
+
+.hero-badge {
+  animation: badge-in 0.7s var(--ease-spring) 1s both;
+}
+
+/* ---------- Categorías ---------- */
+
+.category-card {
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(30, 151, 224, 0.25);
+}
+
+.category-line {
+  transition: width 0.35s var(--ease-out);
+}
+
+.category-card:hover .category-line {
+  width: 64px;
+}
+
+.category-number {
+  transition: color 0.35s ease, transform 0.35s var(--ease-out);
+}
+
+.category-card:hover .category-number {
+  color: rgba(248, 49, 137, 0.18);
+  transform: translateY(-4px);
+}
+
+/* ---------- Tarjetas de producto ---------- */
+
+.product-card {
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+}
+
+.product-image img {
+  transition: transform 0.6s var(--ease-out);
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.07);
+}
+
+/* Destello que cruza la imagen al pasar el mouse */
+.product-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+}
+
+.product-card:hover .product-image::after {
+  transition: transform 0.9s var(--ease-out);
+  transform: translateX(120%);
+}
+
+.product-category,
+.featured-badge {
+  z-index: 2;
+}
+
+.featured-badge {
+  animation: badge-glow 2.8s ease-in-out infinite;
+}
+
+@keyframes badge-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(248, 49, 137, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(248, 49, 137, 0); }
+}
+
+.product-button {
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease, padding 0.3s var(--ease-out);
+}
+
+.product-card:hover .product-button {
+  padding: 0 16px;
+}
+
+/* ---------- Filtros ---------- */
+
+.filter-btn {
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s var(--ease-spring);
+}
+
+.filter-btn:active {
+  transform: scale(0.94);
+}
+
+.filter-btn.active {
+  animation: pill-pop 0.35s var(--ease-spring);
+}
+
+@keyframes pill-pop {
+  0% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Botones generales ---------- */
+
+.btn-primary,
+.btn-whatsapp,
+.header-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.btn-whatsapp::after,
+.header-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.btn-whatsapp:hover::after,
+.header-cta:hover::after {
+  transition: transform 0.7s var(--ease-out);
+  transform: translateX(120%);
+}
+
+/* ---------- La tienda ---------- */
+
+.store-logo {
+  animation: spin 50s linear infinite;
+}
+
+.store-visual {
+  position: relative;
+  overflow: hidden;
+}
+
+.store-visual::before {
+  content: "";
+  position: absolute;
+  width: 140%;
+  aspect-ratio: 1;
+  background: conic-gradient(from 0deg, transparent, rgba(248, 49, 137, 0.18), transparent 30%, rgba(30, 151, 224, 0.2), transparent 60%);
+  animation: spin 14s linear infinite;
+}
+
+.store-visual > * {
+  position: relative;
+}
+
+.store-detail-icon {
+  transition: transform 0.4s var(--ease-spring), background 0.3s ease;
+}
+
+.store-detail:hover .store-detail-icon {
+  transform: rotate(-10deg) scale(1.12);
+  background: rgba(248, 49, 137, 0.2);
+}
+
+/* ---------- Modal ---------- */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes img-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.modal.open {
+  animation: fade-in 0.25s ease both;
+}
+
+.modal.open .modal-content {
+  animation: modal-in 0.45s var(--ease-spring) both;
+}
+
+.modal-main-image img {
+  animation: img-in 0.4s var(--ease-out) both;
+}
+
+.modal-info > * {
+  animation: rise 0.5s var(--ease-out) both;
+}
+
+.modal-info > *:nth-child(1) { animation-delay: 0.1s; }
+.modal-info > *:nth-child(2) { animation-delay: 0.15s; }
+.modal-info > *:nth-child(3) { animation-delay: 0.2s; }
+.modal-info > *:nth-child(4) { animation-delay: 0.25s; }
+.modal-info > *:nth-child(5) { animation-delay: 0.3s; }
+.modal-info > *:nth-child(6) { animation-delay: 0.35s; }
+.modal-info > *:nth-child(7) { animation-delay: 0.4s; }
+
+.modal-thumbnail {
+  transition: border-color 0.2s ease, transform 0.25s var(--ease-spring);
+}
+
+.modal-thumbnail:hover {
+  transform: translateY(-3px);
+}
+
+.modal-close {
+  transition: transform 0.3s var(--ease-spring), background 0.2s ease;
+}
+
+.modal-close:hover {
+  transform: rotate(90deg);
+}
+
+/* ---------- WhatsApp flotante ---------- */
+
+.wa-float {
+  animation: pop-in 0.6s var(--ease-spring) 1.4s both;
+}
+
+.wa-float::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  animation: wa-ring 2.4s ease-out 2.5s infinite;
+}
+
+@keyframes wa-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.bot-launcher {
+  animation:
+    pop-in 0.6s var(--ease-spring) 1.6s both,
+    bot-float 3.6s ease-in-out 2.2s infinite;
+}
+
+/* ---------- Reducir movimiento ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-placeholder {
+    transform: none !important;
+  }
+}
+
+.reveal-wrap > .category-card {
+  flex: 1;
+  min-width: 0;
+}

@@ -1,0 +1,50 @@
+import { Router } from 'express';
+import { query } from '../db.js';
+import { getSite, getCategories, getProducts, getFaqs } from '../data.js';
+
+const router = Router();
+
+/** Todo lo que necesita la tienda pública en una sola llamada. */
+router.get('/bootstrap', async (req, res, next) => {
+  try {
+    const [site, categories, products, faqs] = await Promise.all([
+      getSite(),
+      getCategories({ onlyActive: true }),
+      getProducts({ onlyActive: true }),
+      getFaqs({ onlyActive: true })
+    ]);
+
+    const activeCategoryIds = new Set(categories.map(c => c.id));
+
+    res.set('Cache-Control', 'no-cache');
+    res.json({
+      site,
+      categories,
+      products: products
+        .filter(p => p.categoryId === null || activeCategoryIds.has(p.categoryId))
+        .map(({ active, sortOrder, ...p }) => p),
+      faqs: faqs.map(({ id, question, answer, keywords }) => ({ id, question, answer, keywords }))
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/** Sirve imágenes guardadas en la base. Son inmutables: un cambio crea un ID nuevo. */
+router.get('/images/:id', async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).end();
+
+    const { rows } = await query('SELECT data, mime FROM images WHERE id = $1', [id]);
+    if (!rows[0]) return res.status(404).end();
+
+    res.set('Content-Type', rows[0].mime);
+    res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    res.send(rows[0].data);
+  } catch (error) {
+    next(error);
+  }
+});
+
+export default router;
