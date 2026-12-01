@@ -6,7 +6,7 @@ import './commerce.css';
 import { useTheme } from '../lib/theme.js';
 import { Reveal } from '../lib/reveal.jsx';
 import { api } from '../lib/api.js';
-import { activeDiscount, imageUrl, normalize, parseAccentText, whatsappLink } from '../lib/format.js';
+import { activeDiscount, imageUrl, normalize, parseAccentText, productWhatsappMessage, whatsappLink } from '../lib/format.js';
 import ProductCard from './ProductCard.jsx';
 import ProductModal from './ProductModal.jsx';
 import BotWidget from './BotWidget.jsx';
@@ -393,9 +393,20 @@ export default function StorePage() {
                       <PreorderProgress info={product.preorder} avatar={avatar} size="section" />
                       <div className="preorder-item-foot">
                         <PriceTag product={product} />
-                        <button type="button" className="btn btn-primary btn-sm-pill" onClick={() => openProduct(product)}>
-                          {product.preorder.full && product.preorder.closeWhenFull ? 'Ver detalles' : 'Reservar'}
-                        </button>
+                        {Number(product.price) ? (
+                          <button type="button" className="btn btn-primary btn-sm-pill" onClick={() => openProduct(product)}>
+                            {product.preorder.full && product.preorder.closeWhenFull ? 'Ver detalles' : 'Reservar'}
+                          </button>
+                        ) : (
+                          <a
+                            className="btn btn-whatsapp btn-sm-pill"
+                            href={whatsappLink(site.whatsappNumber, productWhatsappMessage(product))}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <WhatsAppIcon size={15} /> Consultar
+                          </a>
+                        )}
                       </div>
                     </div>
                   </Reveal>

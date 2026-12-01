@@ -202,6 +202,13 @@ function PreorderEditor({ form, set, product }) {
             </Field>
           </div>
 
+          {!Number(form.price) && (
+            <div className="error-box" style={{ marginTop: 14, background: '#fffaeb', color: '#b54708' }}>
+              Este producto no tiene precio: los clientes no podrán reservarlo por el carrito y verán un botón de
+              «Consultar» por WhatsApp. Ponle precio arriba para habilitar las reservas en línea.
+            </div>
+          )}
+
           <div className="preorder-admin-bar">
             <div style={{ width: `${pct}%` }} />
           </div>

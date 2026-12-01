@@ -11,6 +11,12 @@ export default function PriceTag({ product, size = 'card' }) {
   const now = useNow(size === 'modal' ? 1000 : 30000, !!endsAt);
   const live = activeDiscount(product, now);
 
+  if (!Number(product.price)) {
+    return (
+      <div className={`${size === 'modal' ? 'modal-price' : 'product-price'} price-ask`}>Precio por confirmar</div>
+    );
+  }
+
   if (!live) {
     return <div className={size === 'modal' ? 'modal-price' : 'product-price'}>{formatPrice(product.price)}</div>;
   }

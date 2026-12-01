@@ -49,11 +49,14 @@ export function productWhatsappMessage(product) {
     `Código: ${product.code || 'No disponible'}`,
     discount
       ? `Precio con descuento: ${formatPrice(discount.finalPrice)} (antes ${formatPrice(product.price)}, -${discount.percent}%)`
-      : `Precio: ${formatPrice(product.price)}`,
+      : `Precio: ${Number(product.price) ? formatPrice(product.price) : 'por confirmar'}`,
+    product.preorder ? `Pre-venta${product.preorder.eta ? ` · llegada estimada ${product.preorder.eta}` : ''}` : null,
     `Estado: ${product.status || 'Consultar'}`,
     '',
-    '¿Sigue disponible?'
-  ].join('\n');
+    product.preorder ? '¿Cuál es el precio y cómo puedo reservarlo?' : '¿Sigue disponible?'
+  ]
+    .filter(line => line !== null)
+    .join('\n');
 }
 
 /**
