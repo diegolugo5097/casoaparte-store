@@ -77,3 +77,40 @@ CREATE TABLE IF NOT EXISTS faqs (
 ALTER TABLE products ADD COLUMN IF NOT EXISTS discount_percent INT;
 ALTER TABLE products ADD COLUMN IF NOT EXISTS discount_starts  TIMESTAMPTZ;
 ALTER TABLE products ADD COLUMN IF NOT EXISTS discount_ends    TIMESTAMPTZ;
+
+-- Pre-ventas (v1.3)
+ALTER TABLE products ADD COLUMN IF NOT EXISTS is_preorder        BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS preorder_goal      INT;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS preorder_initial   INT NOT NULL DEFAULT 0;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS preorder_eta       TEXT;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS preorder_close_full BOOLEAN NOT NULL DEFAULT TRUE;
+
+-- Pedidos (v1.3)
+CREATE TABLE IF NOT EXISTS orders (
+  id            SERIAL PRIMARY KEY,
+  code          TEXT UNIQUE,
+  token         TEXT NOT NULL,
+  status        TEXT NOT NULL DEFAULT 'pendiente',
+  customer      JSONB NOT NULL,
+  total         INT NOT NULL,
+  admin_notes   TEXT,
+  proof_sent_at TIMESTAMPTZ,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id               SERIAL PRIMARY KEY,
+  order_id         INT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  product_id       INT REFERENCES products(id) ON DELETE SET NULL,
+  code             TEXT,
+  name             TEXT NOT NULL,
+  unit_price       INT NOT NULL,
+  original_price   INT,
+  discount_percent INT,
+  quantity         INT NOT NULL,
+  is_preorder      BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE INDEX IF NOT EXISTS order_items_product_idx ON order_items (product_id);
+CREATE INDEX IF NOT EXISTS orders_status_idx ON orders (status, created_at DESC);

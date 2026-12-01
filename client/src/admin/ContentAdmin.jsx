@@ -76,6 +76,9 @@ export default function ContentAdmin() {
         <h2>Secciones</h2>
         <p className="hint">Encabezados de Colecciones, Ofertas, Destacados y Catálogo. La sección de Ofertas solo aparece cuando hay descuentos activos.</p>
         <div className="form-grid form-grid-3">
+          {text('preordersEyebrow', 'Pre-ventas · etiqueta')}
+          {text('preordersTitle', 'Pre-ventas · título', null, { area: true, rows: 2 })}
+          {text('preordersDescription', 'Pre-ventas · descripción', null, { area: true })}
           {text('offersEyebrow', 'Ofertas · etiqueta')}
           {text('offersTitle', 'Ofertas · título', null, { area: true, rows: 2 })}
           {text('offersDescription', 'Ofertas · descripción', null, { area: true })}

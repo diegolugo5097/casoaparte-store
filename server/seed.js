@@ -42,6 +42,7 @@ export async function seed({ force = false, log = console.log } = {}) {
     site.heroImageId = await asset('hero.webp');
     site.bot.avatarImageId = await asset('mascota-avatar.webp');
     site.bot.mascotImageId = await asset('mascota.webp');
+    site.payment.qrImageId = await asset('qr-breb.webp');
     await db.query(
       `INSERT INTO settings (key, value) VALUES ('site', $1)
        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`,
@@ -96,6 +97,27 @@ export async function seed({ force = false, log = console.log } = {}) {
   });
 
   return true;
+}
+
+/**
+ * Para bases que ya existían antes de la v1.3: agrega la configuración de pago
+ * Bre-B y sube el código QR una sola vez.
+ */
+export async function ensurePaymentDefaults({ log = console.log } = {}) {
+  const { rows } = await pool.query("SELECT value FROM settings WHERE key = 'site'");
+  const site = rows[0]?.value || {};
+  if (site.payment) return;
+
+  const qr = readAsset('qr-breb.webp');
+  const qrImageId = qr ? await saveRawWebp(qr) : null;
+  const next = { ...site, payment: { ...DEFAULT_SITE.payment, qrImageId } };
+
+  await pool.query(
+    `INSERT INTO settings (key, value) VALUES ('site', $1)
+     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`,
+    [next]
+  );
+  log('Configuración de pago Bre-B agregada.');
 }
 
 // Ejecución directa: npm run seed  /  npm run seed:force

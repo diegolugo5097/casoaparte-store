@@ -52,10 +52,13 @@ export async function api(path, { method = 'GET', body, auth = true } = {}) {
   return data;
 }
 
-export async function uploadImages(files, { maxSize } = {}) {
+export async function uploadImages(files, { maxSize, lossless } = {}) {
   const form = new FormData();
   [...files].forEach(file => form.append('files', file));
-  const query = maxSize ? `?maxSize=${maxSize}` : '';
+  const params = new URLSearchParams();
+  if (maxSize) params.set('maxSize', maxSize);
+  if (lossless) params.set('lossless', '1');
+  const query = params.toString() ? `?${params}` : '';
   const { ids } = await api(`/admin/upload${query}`, { method: 'POST', body: form });
   return ids;
 }

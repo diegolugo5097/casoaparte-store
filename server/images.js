@@ -5,11 +5,12 @@ import { query } from './db.js';
  * Optimiza una imagen (cualquier formato: jpg, png, webp, jfif, heic...)
  * a WebP con un ancho máximo y la guarda en la base de datos.
  */
-export async function saveImage(buffer, { maxSize = 1400, quality = 82, db = { query } } = {}) {
+export async function saveImage(buffer, { maxSize = 1400, quality = 82, lossless = false, db = { query } } = {}) {
   const pipeline = sharp(buffer, { failOn: 'none' })
     .rotate()
     .resize({ width: maxSize, height: maxSize, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality });
+    // Sin pérdida para códigos QR: así siempre se pueden escanear
+    .webp(lossless ? { lossless: true } : { quality });
 
   const { data, info } = await pipeline.toBuffer({ resolveWithObject: true });
 

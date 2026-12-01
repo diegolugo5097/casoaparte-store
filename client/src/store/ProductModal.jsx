@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import PriceTag from './PriceTag.jsx';
+import PreorderProgress from './PreorderProgress.jsx';
+import { notSellableReason, useCart } from '../lib/cart.jsx';
+import { CartIcon } from './Icons.jsx';
 import {
   activeDiscount,
   formatDate,
@@ -10,8 +13,9 @@ import {
 } from '../lib/format.js';
 import { WhatsAppIcon } from './Icons.jsx';
 
-export default function ProductModal({ product, whatsappNumber, onClose }) {
+export default function ProductModal({ product, whatsappNumber, onClose, avatar }) {
   const [active, setActive] = useState(0);
+  const cart = useCart();
 
   useEffect(() => {
     setActive(0);
@@ -31,6 +35,9 @@ export default function ProductModal({ product, whatsappNumber, onClose }) {
   if (!product) return null;
 
   const images = product.images || [];
+  const inCart = cart?.quantityOf(product.id) || 0;
+  const blocked = cart ? notSellableReason(product, inCart) : 'sin carrito';
+  const canBuy = cart?.enabled && !notSellableReason(product, 0);
   const link = whatsappLink(whatsappNumber, productWhatsappMessage(product));
 
   return (
@@ -92,12 +99,47 @@ export default function ProductModal({ product, whatsappNumber, onClose }) {
 
             <PriceTag product={product} size="modal" />
 
+            {product.preorder && (
+              <div className="modal-preorder">
+                <PreorderProgress info={product.preorder} avatar={avatar} size="modal" />
+                <p>
+                  Al reservar pagas el producto ahora y te lo enviamos cuando llegue la carga. Si tienes dudas sobre
+                  la pre-venta, escríbenos por WhatsApp.
+                </p>
+              </div>
+            )}
+
             <div className="modal-actions">
-              <a className="btn btn-whatsapp" href={link} target="_blank" rel="noopener noreferrer">
+              {canBuy && (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={!!blocked}
+                  onClick={() => {
+                    cart.add(product);
+                    onClose();
+                    cart.setOpen(true);
+                  }}
+                >
+                  <CartIcon size={18} />
+                  {blocked ? blocked : product.preorder ? 'Reservar ahora' : 'Agregar al carrito'}
+                </button>
+              )}
+              <a
+                className={`btn ${canBuy ? 'btn-secondary btn-wa-outline' : 'btn-whatsapp'}`}
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <WhatsAppIcon size={18} />
-                {product.cta || 'Consultar'}
+                {canBuy ? 'Preguntar' : product.cta || 'Consultar'}
               </a>
             </div>
+            {inCart > 0 && (
+              <button type="button" className="modal-in-cart" onClick={() => { onClose(); cart.setOpen(true); }}>
+                Tienes {inCart} en el carrito · Ver carrito →
+              </button>
+            )}
           </div>
         </div>
       </div>

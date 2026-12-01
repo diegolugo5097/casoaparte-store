@@ -156,8 +156,70 @@ const EMPTY = {
   discountPercent: '',
   discountStarts: '',
   discountEnds: '',
+  isPreorder: false,
+  preorderGoal: '',
+  preorderInitial: 0,
+  preorderEta: '',
+  preorderCloseFull: true,
   images: []
 };
+
+function PreorderEditor({ form, set, product }) {
+  const ordered = product?.orderedCount || 0;
+  const reserved = (Number(form.preorderInitial) || 0) + ordered;
+  const goal = Number(form.preorderGoal) || 0;
+  const pct = goal ? Math.min(100, Math.round((reserved / goal) * 100)) : 0;
+
+  return (
+    <div className="card">
+      <div className="row">
+        <div>
+          <h2>Pre-venta</h2>
+          <p className="hint" style={{ marginBottom: 0 }}>
+            Aparece en la sección de pre-ventas con la barra de carga y la mascota.
+          </p>
+        </div>
+        <span className="spacer" />
+        <Switch checked={form.isPreorder} onChange={v => set('isPreorder', v)} label="Es pre-venta" />
+      </div>
+
+      {form.isPreorder && (
+        <>
+          <div className="form-grid form-grid-3" style={{ marginTop: 16 }}>
+            <Field label="Meta de reservas" hint="Unidades para completar la carga.">
+              <input type="number" min={1} value={form.preorderGoal} onChange={e => set('preorderGoal', e.target.value)} />
+            </Field>
+            <Field label="Reservas por fuera" hint="Hechas por WhatsApp o en persona.">
+              <input
+                type="number"
+                min={0}
+                value={form.preorderInitial}
+                onChange={e => set('preorderInitial', e.target.value)}
+              />
+            </Field>
+            <Field label="Llegada estimada" hint="Ej: Febrero 2027">
+              <input value={form.preorderEta || ''} onChange={e => set('preorderEta', e.target.value)} />
+            </Field>
+          </div>
+
+          <div className="preorder-admin-bar">
+            <div style={{ width: `${pct}%` }} />
+          </div>
+          <p className="hint" style={{ marginTop: 6 }}>
+            {reserved} reservas ({ordered} por la página + {Number(form.preorderInitial) || 0} por fuera)
+            {goal ? ` de ${goal} · ${pct}%` : ''}. Los pedidos cancelados no cuentan.
+          </p>
+
+          <Switch
+            checked={form.preorderCloseFull}
+            onChange={v => set('preorderCloseFull', v)}
+            label="Cerrar las reservas al completar la meta"
+          />
+        </>
+      )}
+    </div>
+  );
+}
 
 /** Sugiere el siguiente código según los productos de la categoría (KM061 → KM062). */
 function suggestCode(products, categoryId) {
@@ -184,6 +246,11 @@ function ProductEditor({ product, onClose, onSaved, onDeleted }) {
     discountPercent: product.discountPercent ?? '',
     discountStarts: toLocalInput(product.discountStarts),
     discountEnds: toLocalInput(product.discountEnds),
+    isPreorder: !!product.isPreorder,
+    preorderGoal: product.preorderGoal ?? '',
+    preorderInitial: product.preorderInitial ?? 0,
+    preorderEta: product.preorderEta ?? '',
+    preorderCloseFull: product.preorderCloseFull ?? true,
     images: product.images || []
   }));
   const [error, setError] = useState('');
@@ -321,6 +388,8 @@ function ProductEditor({ product, onClose, onSaved, onDeleted }) {
 
         <DiscountEditor form={form} set={set} />
 
+        <PreorderEditor form={form} set={set} product={product} />
+
         <div className="row" style={{ gap: 28 }}>
           <Switch checked={form.active} onChange={v => set('active', v)} label="Visible en la tienda" />
           <Switch pink checked={form.featured} onChange={v => set('featured', v)} label="Destacado" />
@@ -357,6 +426,7 @@ export default function ProductsAdmin() {
       if (filter === 'noimages' && p.images.length) return false;
       if (filter === 'noprice' && p.price) return false;
       if (filter === 'discount' && !discountStatus(p)) return false;
+      if (filter === 'preorder' && !p.isPreorder) return false;
       const hay = normalize(`${p.code} ${p.name} ${p.collection}`);
       return terms.every(t => hay.includes(t));
     });
@@ -414,6 +484,7 @@ export default function ProductsAdmin() {
           <option value="noimages">Sin fotos</option>
           <option value="noprice">Sin precio</option>
           <option value="discount">Con descuento</option>
+          <option value="preorder">Pre-venta</option>
         </select>
       </div>
 
@@ -445,6 +516,8 @@ export default function ProductsAdmin() {
                   <strong title={p.name}>{p.name}</strong>
                   <span className="code">
                     {p.code} · {p.images.length} foto{p.images.length === 1 ? '' : 's'}
+                    {p.isPreorder &&
+                      ` · pre-venta ${(p.preorderInitial || 0) + (p.orderedCount || 0)}/${p.preorderGoal || '∞'}`}
                   </span>
                 </td>
                 <td className="hide-sm">

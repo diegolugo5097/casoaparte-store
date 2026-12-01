@@ -5,10 +5,11 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { migrate } from './db.js';
-import { seed } from './seed.js';
+import { seed, ensurePaymentDefaults } from './seed.js';
 import { ensureFirstAdmin } from './auth.js';
 import publicRoutes from './routes/public.js';
 import adminRoutes from './routes/admin.js';
+import orderRoutes from './routes/orders.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLIENT_DIST = path.join(__dirname, '..', 'client', 'dist');
@@ -23,6 +24,7 @@ app.use(express.json({ limit: '1mb' }));
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.use('/api', publicRoutes);
+app.use('/api', orderRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api', (req, res) => res.status(404).json({ error: 'Ruta no encontrada.' }));
 
@@ -50,6 +52,7 @@ app.use((error, req, res, next) => {
 async function start() {
   await migrate();
   await seed({ log: message => console.log(`[semilla] ${message}`) });
+  await ensurePaymentDefaults({ log: message => console.log(`[pagos] ${message}`) });
   await ensureFirstAdmin();
   app.listen(PORT, () => console.log(`CasoAparte Store escuchando en http://localhost:${PORT}`));
 }

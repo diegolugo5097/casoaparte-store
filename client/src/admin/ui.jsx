@@ -104,14 +104,14 @@ function Dropzone({ multiple, onFiles, busy, label }) {
 }
 
 /** Una sola imagen (logo, hero, categoría, mascota). */
-export function ImageField({ value, onChange, round = false, maxSize, label = 'Subir imagen' }) {
+export function ImageField({ value, onChange, round = false, maxSize, lossless = false, label = 'Subir imagen' }) {
   const notify = useToast();
   const [busy, setBusy] = useState(false);
 
   const upload = async files => {
     setBusy(true);
     try {
-      const [id] = await uploadImages([files[0]], { maxSize });
+      const [id] = await uploadImages([files[0]], { maxSize, lossless });
       onChange(id);
     } catch (error) {
       notify(error.message, 'error');

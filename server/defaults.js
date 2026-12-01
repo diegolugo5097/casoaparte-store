@@ -51,6 +51,24 @@ export const DEFAULT_SITE = {
 
   footerText: '© 2026 CasoAparte Store · Todos los derechos reservados.',
 
+  payment: {
+    enabled: true,
+    methodName: 'Bre-B',
+    keyLabel: 'Llave Nequi Negocios',
+    key: '0092809395',
+    accountName: 'Casoapartestore',
+    holderName: 'Juan Acevedo',
+    qrImageId: null,
+    instructions:
+      'Escanea el código QR desde la app de tu banco o Nequi, o transfiere a la llave Bre-B. Paga el valor exacto del pedido y luego envíanos el comprobante por WhatsApp.',
+    shippingNote: 'El costo del envío se confirma por WhatsApp según tu ciudad.'
+  },
+
+  preordersEyebrow: 'Pre-venta',
+  preordersTitle: 'Asegura la tuya {antes que nadie}.',
+  preordersDescription:
+    'Reserva productos que vienen en camino. Cuando la carga se complete, hacemos el pedido y te avisamos la fecha de llegada.',
+
   bot: {
     enabled: true,
     name: 'Suertudo',

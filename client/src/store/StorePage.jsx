@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './store.css';
 import './animations.css';
 import './dark.css';
+import './commerce.css';
 import { useTheme } from '../lib/theme.js';
 import { Reveal } from '../lib/reveal.jsx';
 import { api } from '../lib/api.js';
@@ -9,10 +10,45 @@ import { activeDiscount, imageUrl, normalize, parseAccentText, whatsappLink } fr
 import ProductCard from './ProductCard.jsx';
 import ProductModal from './ProductModal.jsx';
 import BotWidget from './BotWidget.jsx';
-import { SearchIcon, WhatsAppIcon } from './Icons.jsx';
+import { CartIcon, SearchIcon, WhatsAppIcon } from './Icons.jsx';
+import CartDrawer from './CartDrawer.jsx';
+import PreorderProgress from './PreorderProgress.jsx';
+import PriceTag from './PriceTag.jsx';
+import { CartProvider, useCart } from '../lib/cart.jsx';
 
 const PAGE_SIZE = 24;
 const OFFERS = 'Ofertas';
+const PREORDERS = 'Pre-venta';
+
+function HeaderCart() {
+  const cart = useCart();
+  const [pop, setPop] = useState(false);
+
+  useEffect(() => {
+    if (!cart.bump) return undefined;
+    setPop(true);
+    const t = setTimeout(() => setPop(false), 600);
+    return () => clearTimeout(t);
+  }, [cart.bump]);
+
+  if (!cart.enabled) return null;
+  const badge = cart.pendingOrder ? '!' : cart.count;
+
+  return (
+    <button
+      type="button"
+      className={`header-cart${pop ? ' pop' : ''}`}
+      onClick={() => cart.setOpen(true)}
+      aria-label={`Carrito (${cart.count} productos)`}
+      title={cart.pendingOrder ? 'Tienes un pedido pendiente de pago' : 'Carrito'}
+    >
+      <CartIcon />
+      {(cart.count > 0 || cart.pendingOrder) && (
+        <span className={`header-cart-badge${cart.pendingOrder ? ' pending' : ''}`}>{badge}</span>
+      )}
+    </button>
+  );
+}
 
 function AccentText({ value, animated = false }) {
   const lines = parseAccentText(value);
@@ -148,6 +184,7 @@ export default function StorePage() {
   };
 
   const featured = useMemo(() => products.filter(p => p.featured), [products]);
+  const preorders = useMemo(() => products.filter(p => p.preorder), [products]);
   const onSale = useMemo(
     () =>
       products
@@ -161,6 +198,8 @@ export default function StorePage() {
     return products.filter(product => {
       if (category === OFFERS) {
         if (!activeDiscount(product)) return false;
+      } else if (category === PREORDERS) {
+        if (!product.preorder) return false;
       } else if (category !== 'Todos' && normalize(product.category) !== normalize(category)) return false;
       if (!terms.length) return true;
       const haystack = normalize(
@@ -179,6 +218,7 @@ export default function StorePage() {
   }
 
   const logo = imageUrl(site.logoImageId);
+  const avatar = imageUrl(site.bot.avatarImageId) || imageUrl(site.bot.mascotImageId);
   const heroImage = imageUrl(site.heroImageId);
   const socials = [
     ['Instagram', site.instagram],
@@ -187,7 +227,7 @@ export default function StorePage() {
   ].filter(([, url]) => url);
 
   return (
-    <>
+    <CartProvider products={products} enabled={site.payment?.enabled !== false}>
       <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
         <div className="container header-inner">
           <a href="/" className="brand" aria-label={site.storeName}>
@@ -200,12 +240,14 @@ export default function StorePage() {
           <nav className="nav">
             <a href="#categorias">Colecciones</a>
             {onSale.length > 0 && <a href="#ofertas">Ofertas</a>}
+            {preorders.length > 0 && <a href="#preventas">Pre-ventas</a>}
             {featured.length > 0 && <a href="#destacados">Destacados</a>}
             <a href="#catalogo">Catálogo</a>
             <a href="#tienda">La tienda</a>
           </nav>
 
           <div className="header-actions">
+            <HeaderCart />
             <button
               type="button"
               className="theme-toggle"
@@ -313,13 +355,56 @@ export default function StorePage() {
               />
               <div className="product-grid">
                 {onSale.slice(0, 8).map((product, index) => (
-                  <ProductCard key={product.id} product={product} index={index} onOpen={openProduct} />
+                  <ProductCard key={product.id} product={product} index={index} onOpen={openProduct} avatar={avatar} />
                 ))}
               </div>
               {onSale.length > 8 && (
                 <div className="catalog-more">
                   <button className="btn btn-secondary" onClick={() => filterCategory(OFFERS)}>
                     Ver las {onSale.length} ofertas
+                  </button>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {preorders.length > 0 && (
+          <section className="section preorders-section" id="preventas">
+            <div className="container">
+              <SectionHeader
+                eyebrow={site.preordersEyebrow}
+                title={site.preordersTitle}
+                description={site.preordersDescription}
+              />
+              <div className="preorder-list">
+                {preorders.slice(0, 6).map((product, index) => (
+                  <Reveal key={product.id} delay={(index % 3) * 100} className="preorder-item">
+                    <button type="button" className="preorder-item-media" onClick={() => openProduct(product)}>
+                      {product.images?.[0] ? (
+                        <img src={imageUrl(product.images[0])} alt={product.name} loading="lazy" />
+                      ) : (
+                        <div className="image-placeholder">Imagen pendiente</div>
+                      )}
+                    </button>
+                    <div className="preorder-item-body">
+                      <span className="preorder-item-cat">{product.category}</span>
+                      <h3>{product.name}</h3>
+                      <PreorderProgress info={product.preorder} avatar={avatar} size="section" />
+                      <div className="preorder-item-foot">
+                        <PriceTag product={product} />
+                        <button type="button" className="btn btn-primary btn-sm-pill" onClick={() => openProduct(product)}>
+                          {product.preorder.full && product.preorder.closeWhenFull ? 'Ver detalles' : 'Reservar'}
+                        </button>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+              {preorders.length > 6 && (
+                <div className="catalog-more">
+                  <button className="btn btn-secondary" onClick={() => filterCategory(PREORDERS)}>
+                    Ver las {preorders.length} pre-ventas
                   </button>
                 </div>
               )}
@@ -337,7 +422,7 @@ export default function StorePage() {
               />
               <div className="product-grid">
                 {featured.map((product, index) => (
-                  <ProductCard key={product.id} product={product} index={index} onOpen={openProduct} />
+                  <ProductCard key={product.id} product={product} index={index} onOpen={openProduct} avatar={avatar} />
                 ))}
               </div>
             </div>
@@ -354,16 +439,21 @@ export default function StorePage() {
 
             <div className="catalog-toolbar">
               <div className="filter-group">
-                {['Todos', ...(onSale.length ? [OFFERS] : []), ...categories.map(c => c.name)].map(name => (
+                {[
+                  'Todos',
+                  ...(onSale.length ? [OFFERS] : []),
+                  ...(preorders.length ? [PREORDERS] : []),
+                  ...categories.map(c => c.name)
+                ].map(name => (
                   <button
                     key={name}
-                    className={`filter-btn${category === name ? ' active' : ''}${name === OFFERS ? ' filter-offers' : ''}`}
+                    className={`filter-btn${category === name ? ' active' : ''}${name === OFFERS ? ' filter-offers' : ''}${name === PREORDERS ? ' filter-preorders' : ''}`}
                     onClick={() => {
                       setCategory(name);
                       setVisible(PAGE_SIZE);
                     }}
                   >
-                    {name === OFFERS ? `🔥 ${OFFERS}` : name}
+                    {name === OFFERS ? `🔥 ${OFFERS}` : name === PREORDERS ? `📦 ${PREORDERS}` : name}
                   </button>
                 ))}
               </div>
@@ -407,7 +497,7 @@ export default function StorePage() {
                 filtered
                   .slice(0, visible)
                   .map((product, index) => (
-                    <ProductCard key={product.id} product={product} index={index} onOpen={openProduct} />
+                    <ProductCard key={product.id} product={product} index={index} onOpen={openProduct} avatar={avatar} />
                   ))
               )}
             </div>
@@ -511,7 +601,9 @@ export default function StorePage() {
         onSearch={searchCatalog}
       />
 
-      <ProductModal product={selected} whatsappNumber={site.whatsappNumber} onClose={closeProduct} />
-    </>
+      <ProductModal product={selected} whatsappNumber={site.whatsappNumber} onClose={closeProduct} avatar={avatar} />
+
+      <CartDrawer site={site} />
+    </CartProvider>
   );
 }

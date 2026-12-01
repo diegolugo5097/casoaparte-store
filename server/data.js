@@ -7,7 +7,8 @@ export async function getSite() {
   return {
     ...DEFAULT_SITE,
     ...stored,
-    bot: { ...DEFAULT_SITE.bot, ...(stored.bot || {}) }
+    bot: { ...DEFAULT_SITE.bot, ...(stored.bot || {}) },
+    payment: { ...DEFAULT_SITE.payment, ...(stored.payment || {}) }
   };
 }
 
@@ -38,6 +39,12 @@ export async function getProducts({ onlyActive = false, id = null } = {}) {
             p.featured, p.cta, p.active, p.sort_order AS "sortOrder",
             p.discount_percent AS "discountPercent", p.discount_starts AS "discountStarts",
             p.discount_ends AS "discountEnds",
+            p.is_preorder AS "isPreorder", p.preorder_goal AS "preorderGoal",
+            p.preorder_initial AS "preorderInitial", p.preorder_eta AS "preorderEta",
+            p.preorder_close_full AS "preorderCloseFull",
+            (SELECT COALESCE(SUM(oi.quantity), 0)::int
+               FROM order_items oi JOIN orders o ON o.id = oi.order_id
+              WHERE oi.product_id = p.id AND o.status <> 'cancelado') AS "orderedCount",
             p.category_id AS "categoryId", c.name AS category,
             COALESCE(
               array_agg(pi.image_id ORDER BY pi.position) FILTER (WHERE pi.image_id IS NOT NULL),
@@ -76,4 +83,61 @@ export function activeDiscount(product, now = new Date()) {
     // Se redondea a la centena más cercana (ej. 84.150 → 84.200)
     finalPrice: Math.round((price * (100 - percent)) / 100 / 100) * 100
   };
+}
+
+/** Estado de la pre-venta de un producto (o null si no es pre-venta). */
+export function preorderInfo(product) {
+  if (!product.isPreorder) return null;
+  const goal = Number(product.preorderGoal) || 0;
+  const reserved = (Number(product.preorderInitial) || 0) + (Number(product.orderedCount) || 0);
+  return {
+    goal,
+    reserved,
+    eta: product.preorderEta || null,
+    full: goal > 0 && reserved >= goal,
+    closeWhenFull: product.preorderCloseFull !== false
+  };
+}
+
+const NOT_SELLABLE = new Set(['agotado', 'reservado']);
+
+/** ¿Se puede agregar al carrito? Devuelve null si sí, o el motivo si no. */
+export function notSellableReason(product) {
+  if (!product.active) return 'no está disponible';
+  if (!Number(product.price)) return 'no tiene precio publicado';
+  const status = String(product.status || '').trim().toLowerCase();
+  if (NOT_SELLABLE.has(status)) return `está ${status}`;
+  const pre = preorderInfo(product);
+  if (pre?.full && pre.closeWhenFull) return 'ya completó sus cupos de pre-venta';
+  return null;
+}
+
+export const ORDER_STATUSES = ['pendiente', 'comprobante', 'pagado', 'enviado', 'entregado', 'cancelado'];
+
+export async function getOrders({ id = null, limit = 300 } = {}) {
+  const params = [];
+  let where = '';
+  if (id) {
+    params.push(id);
+    where = 'WHERE o.id = $1';
+  }
+  params.push(limit);
+  const { rows } = await query(
+    `SELECT o.id, o.code, o.status, o.customer, o.total, o.admin_notes AS "adminNotes",
+            o.proof_sent_at AS "proofSentAt", o.created_at AS "createdAt", o.updated_at AS "updatedAt",
+            COALESCE(json_agg(json_build_object(
+              'productId', oi.product_id, 'code', oi.code, 'name', oi.name,
+              'unitPrice', oi.unit_price, 'originalPrice', oi.original_price,
+              'discountPercent', oi.discount_percent, 'quantity', oi.quantity,
+              'isPreorder', oi.is_preorder
+            ) ORDER BY oi.id) FILTER (WHERE oi.id IS NOT NULL), '[]') AS items
+       FROM orders o
+       LEFT JOIN order_items oi ON oi.order_id = o.id
+      ${where}
+      GROUP BY o.id
+      ORDER BY o.created_at DESC
+      LIMIT $${params.length}`,
+    params
+  );
+  return rows;
 }

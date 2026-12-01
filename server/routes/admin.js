@@ -4,7 +4,7 @@ import rateLimit from 'express-rate-limit';
 import { query, withTransaction } from '../db.js';
 import { requireAdmin, signToken, checkPassword, hashPassword } from '../auth.js';
 import { saveImage, cleanupOrphanImages } from '../images.js';
-import { getSite, getCategories, getProducts, getFaqs } from '../data.js';
+import { getSite, getCategories, getProducts, getFaqs, getOrders, ORDER_STATUSES } from '../data.js';
 import { DEFAULT_SITE } from '../defaults.js';
 
 const router = Router();
@@ -92,13 +92,14 @@ router.get(
 router.get(
   '/overview',
   wrap(async (req, res) => {
-    const [site, categories, products, faqs] = await Promise.all([
+    const [site, categories, products, faqs, orders] = await Promise.all([
       getSite(),
       getCategories(),
       getProducts(),
-      getFaqs()
+      getFaqs(),
+      getOrders()
     ]);
-    res.json({ site, categories, products, faqs });
+    res.json({ site, categories, products, faqs, orders });
   })
 );
 
@@ -112,11 +113,12 @@ router.post(
   wrap(async (req, res) => {
     if (!req.files?.length) throw new HttpError(400, 'No se recibió ninguna imagen.');
     const maxSize = Math.min(Number(req.query.maxSize) || 1400, 2400);
+    const lossless = req.query.lossless === '1';
 
     const ids = [];
     for (const file of req.files) {
       try {
-        ids.push(await saveImage(file.buffer, { maxSize }));
+        ids.push(await saveImage(file.buffer, { maxSize, lossless }));
       } catch {
         throw new HttpError(400, `No se pudo procesar "${file.originalname}".`);
       }
@@ -182,6 +184,11 @@ function productPayload(body) {
     discountPercent,
     discountStarts,
     discountEnds,
+    isPreorder: bool(body.isPreorder),
+    preorderGoal: bool(body.isPreorder) ? intOrNull(body.preorderGoal) : null,
+    preorderInitial: bool(body.isPreorder) ? Math.max(0, intOrNull(body.preorderInitial) ?? 0) : 0,
+    preorderEta: bool(body.isPreorder) ? text(body.preorderEta) : null,
+    preorderCloseFull: body.preorderCloseFull === undefined ? true : bool(body.preorderCloseFull),
     images
   };
 }
@@ -205,7 +212,8 @@ async function saveProduct(id, body) {
       const values = [
         p.code, p.categoryId, p.name, p.collection, p.year, p.description, p.price,
         p.status, p.featured, p.cta, p.active, p.sortOrder,
-        p.discountPercent, p.discountStarts, p.discountEnds
+        p.discountPercent, p.discountStarts, p.discountEnds,
+        p.isPreorder, p.preorderGoal, p.preorderInitial, p.preorderEta, p.preorderCloseFull
       ];
 
       let result;
@@ -214,8 +222,9 @@ async function saveProduct(id, body) {
           `UPDATE products SET code=$1, category_id=$2, name=$3, collection=$4, year=$5,
                   description=$6, price=$7, status=$8, featured=$9, cta=$10, active=$11,
                   sort_order=$12, discount_percent=$13, discount_starts=$14, discount_ends=$15,
-                  updated_at=now()
-            WHERE id=$16 RETURNING id`,
+                  is_preorder=$16, preorder_goal=$17, preorder_initial=$18, preorder_eta=$19,
+                  preorder_close_full=$20, updated_at=now()
+            WHERE id=$21 RETURNING id`,
           [...values, id]
         );
         if (!result.rows[0]) throw new HttpError(404, 'El producto no existe.');
@@ -223,8 +232,9 @@ async function saveProduct(id, body) {
         result = await db.query(
           `INSERT INTO products (code, category_id, name, collection, year, description, price,
                                  status, featured, cta, active, sort_order,
-                                 discount_percent, discount_starts, discount_ends)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id`,
+                                 discount_percent, discount_starts, discount_ends,
+                                 is_preorder, preorder_goal, preorder_initial, preorder_eta, preorder_close_full)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20) RETURNING id`,
           values
         );
       }
@@ -362,7 +372,7 @@ router.put(
     const next = { ...current };
 
     for (const key of Object.keys(DEFAULT_SITE)) {
-      if (!(key in req.body) || key === 'bot') continue;
+      if (!(key in req.body) || key === 'bot' || key === 'payment') continue;
       const value = req.body[key];
 
       if (key.endsWith('ImageId')) next[key] = intOrNull(value);
@@ -374,16 +384,17 @@ router.put(
       } else next[key] = value === null || value === undefined ? '' : String(value);
     }
 
-    if (req.body.bot && typeof req.body.bot === 'object') {
-      const bot = { ...current.bot };
-      for (const key of Object.keys(DEFAULT_SITE.bot)) {
-        if (!(key in req.body.bot)) continue;
-        const value = req.body.bot[key];
-        if (key === 'enabled') bot[key] = bool(value);
-        else if (key.endsWith('ImageId')) bot[key] = intOrNull(value);
-        else bot[key] = value === null || value === undefined ? '' : String(value);
+    for (const group of ['bot', 'payment']) {
+      if (!req.body[group] || typeof req.body[group] !== 'object') continue;
+      const merged = { ...current[group] };
+      for (const key of Object.keys(DEFAULT_SITE[group])) {
+        if (!(key in req.body[group])) continue;
+        const value = req.body[group][key];
+        if (key === 'enabled') merged[key] = bool(value);
+        else if (key.endsWith('ImageId')) merged[key] = intOrNull(value);
+        else merged[key] = value === null || value === undefined ? '' : String(value);
       }
-      next.bot = bot;
+      next[group] = merged;
     }
 
     next.whatsappNumber = String(next.whatsappNumber || '').replace(/\D/g, '');
@@ -439,6 +450,48 @@ router.delete(
   wrap(async (req, res) => {
     await query('DELETE FROM faqs WHERE id = $1', [Number(req.params.id)]);
     res.json(await getFaqs());
+  })
+);
+
+// ------------------------------------------------------------------
+// Pedidos
+// ------------------------------------------------------------------
+
+router.get('/orders', wrap(async (req, res) => res.json(await getOrders())));
+
+router.patch(
+  '/orders/:id',
+  wrap(async (req, res) => {
+    const id = Number(req.params.id);
+    const sets = [];
+    const values = [];
+
+    if ('status' in req.body) {
+      if (!ORDER_STATUSES.includes(req.body.status)) throw new HttpError(400, 'Estado de pedido no válido.');
+      values.push(req.body.status);
+      sets.push(`status = $${values.length}`);
+    }
+    if ('adminNotes' in req.body) {
+      values.push(text(req.body.adminNotes));
+      sets.push(`admin_notes = $${values.length}`);
+    }
+    if (!sets.length) throw new HttpError(400, 'No hay cambios.');
+
+    values.push(id);
+    const { rowCount } = await query(
+      `UPDATE orders SET ${sets.join(', ')}, updated_at = now() WHERE id = $${values.length}`,
+      values
+    );
+    if (!rowCount) throw new HttpError(404, 'El pedido no existe.');
+    res.json((await getOrders({ id }))[0]);
+  })
+);
+
+router.delete(
+  '/orders/:id',
+  wrap(async (req, res) => {
+    await query('DELETE FROM orders WHERE id = $1', [Number(req.params.id)]);
+    res.status(204).end();
   })
 );
 

@@ -71,7 +71,7 @@ export default function BotWidget({ site, faqs, products, categories, onOpenProd
     if (!value) return;
     pushUser(value);
     setInput('');
-    pushBot(answer(value, { faqs, products, categories, bot }));
+    pushBot(answer(value, { faqs, products, categories, bot, payment: site.payment }));
   };
 
   const askFaq = faq => {
@@ -141,6 +141,13 @@ export default function BotWidget({ site, faqs, products, categories, onOpenProd
           }}
         >
           Ver los {chips.total} en el catálogo
+        </button>,
+        whatsappChip()
+      ];
+    } else if (chips.preorders) {
+      items = [
+        <button key="pre" className="bot-chip" onClick={() => { onShowCategory('Pre-venta'); setOpen(false); }}>
+          Ver las pre-ventas
         </button>,
         whatsappChip()
       ];

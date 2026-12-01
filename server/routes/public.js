@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { query } from '../db.js';
-import { getSite, getCategories, getProducts, getFaqs, activeDiscount } from '../data.js';
+import { getSite, getCategories, getProducts, getFaqs, activeDiscount, preorderInfo } from '../data.js';
 
 const router = Router();
 
@@ -22,10 +22,18 @@ router.get('/bootstrap', async (req, res, next) => {
       categories,
       products: products
         .filter(p => p.categoryId === null || activeCategoryIds.has(p.categoryId))
-        .map(({ active, sortOrder, discountPercent, discountStarts, discountEnds, ...p }) => ({
-          ...p,
-          discount: activeDiscount({ ...p, discountPercent, discountStarts, discountEnds })
-        })),
+        .map(product => {
+          const {
+            active, sortOrder, discountPercent, discountStarts, discountEnds,
+            isPreorder, preorderGoal, preorderInitial, preorderEta, preorderCloseFull, orderedCount,
+            ...p
+          } = product;
+          return {
+            ...p,
+            discount: activeDiscount(product),
+            preorder: preorderInfo(product)
+          };
+        }),
       faqs: faqs.map(({ id, question, answer, keywords }) => ({ id, question, answer, keywords }))
     });
   } catch (error) {

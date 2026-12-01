@@ -91,7 +91,7 @@ function searchProducts(text, products) {
  * Decide qué responder a un mensaje libre del usuario.
  * Devuelve { text, products?, chips? } — los chips son acciones.
  */
-export function answer(message, { faqs, products, categories, bot }) {
+export function answer(message, { faqs, products, categories, bot, payment }) {
   const text = normalize(message);
   const tokens = tokenize(message);
 
@@ -104,6 +104,27 @@ export function answer(message, { faqs, products, categories, bot }) {
 
   if (/\b(gracias|muchas gracias|listo|perfecto|genial)\b/.test(text) && tokens.length <= 1) {
     return { text: '¡Con gusto! Si necesitas algo más, aquí estoy. 🎲', chips: 'menu' };
+  }
+
+  if (payment?.enabled !== false && /\b(pago|pagar|pagos|bre-?b|breb|nequi|llave|transferencia|transferir|consignar|carrito|comprar en linea)\b/.test(text)) {
+    return {
+      text:
+        `Puedes comprar directo en la página: agrega los productos al carrito 🛒, llena tus datos y paga con ${payment.methodName}` +
+        (payment.key ? ` (${payment.keyLabel || 'llave'}: ${payment.key})` : '') +
+        ' escaneando el QR. Al final te llevo a WhatsApp para que envíes el comprobante.',
+      chips: 'after-faq'
+    };
+  }
+
+  if (/\b(preventa|pre-venta|pre venta|preventas|reservar|reserva|apartar|encargar|encargo)\b/.test(text)) {
+    const pre = products.filter(p => p.preorder);
+    if (pre.length) {
+      return {
+        text: `Tenemos ${pre.length} producto${pre.length === 1 ? '' : 's'} en pre-venta 📦. Reservas pagando por el carrito y te lo enviamos cuando llegue la carga.`,
+        products: pre.slice(0, 4),
+        chips: { preorders: pre.length }
+      };
+    }
   }
 
   if (/\b(oferta|ofertas|descuento|descuentos|promo|promocion|promociones|rebaja|rebajas|sale)\b/.test(text)) {

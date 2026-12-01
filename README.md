@@ -100,6 +100,29 @@ opcionalmente, cuándo empieza y cuándo termina (atajos: 24 horas, 3 días, 1 s
 - Los descuentos programados (con fecha de inicio futura) se ven en el panel como *Programado* y no aparecen en la tienda hasta esa fecha.
 - El precio final se redondea a la centena más cercana.
 
+## Carrito y pago con Bre-B
+
+1. El cliente agrega productos al carrito (🛒 en la tarjeta o «Agregar al carrito» en la ficha).
+2. Llena sus datos: nombre, documento, celular, correo, ciudad, barrio, dirección y notas. Se recuerdan para la próxima compra.
+3. Ve el total, el **QR de Bre-B** y la **llave** (con botones para copiar el valor y la llave, y para descargar el QR).
+4. Toca **«Ya pagué · Enviar comprobante»**: se abre WhatsApp con el pedido completo (código, productos, total y datos)
+   para que adjunte la captura del pago.
+
+- Los precios se recalculan en el servidor, con los descuentos vigentes, así que nadie puede alterar el total.
+- Cada pedido queda en **Pedidos** (panel) con su estado: Pendiente de pago → Comprobante enviado → Pagado → Enviado → Entregado (o Cancelado).
+  Bre-B no avisa automáticamente: verifica en tu app que el dinero llegó antes de marcarlo como *Pagado*.
+- La cuenta, la llave, el titular, el QR y los textos se cambian en **Pagos**. El QR se guarda sin pérdida de calidad.
+- Los productos sin precio, *Agotados* o *Reservados* no se pueden agregar al carrito: siguen con el botón de WhatsApp.
+
+## Pre-ventas
+
+En **Productos → Editar → Pre-venta**: meta de reservas, reservas hechas por fuera (WhatsApp, en persona) y llegada estimada.
+
+- Aparece la sección **Pre-ventas** con una barra de carga: la mascota camina sobre la barra hasta el porcentaje actual,
+  y al llegar al 100 % salta con confeti y muestra «¡Carga completa!».
+- Las reservas se cuentan solas con los pedidos del carrito (los cancelados no cuentan) más las reservas por fuera.
+- Con «Cerrar las reservas al completar la meta», no se aceptan más reservas al llegar al 100 %.
+
 ## Modo noche
 
 Botón de sol y luna en el encabezado de la tienda. La primera vez se usa el modo del sistema del visitante; después se recuerda
