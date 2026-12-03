@@ -114,3 +114,15 @@ CREATE TABLE IF NOT EXISTS order_items (
 
 CREATE INDEX IF NOT EXISTS order_items_product_idx ON order_items (product_id);
 CREATE INDEX IF NOT EXISTS orders_status_idx ON orders (status, created_at DESC);
+
+-- Reseñas de clientes (v1.4)
+CREATE TABLE IF NOT EXISTS reviews (
+  id         SERIAL PRIMARY KEY,
+  name       TEXT NOT NULL,
+  rating     INT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  comment    TEXT NOT NULL,
+  status     TEXT NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS reviews_status_idx ON reviews (status, created_at DESC);

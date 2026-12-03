@@ -74,7 +74,7 @@
 }
 
 .brand:hover .brand-logo {
-  transform: rotate(-200deg) scale(1.08);
+  transform: scale(1.06);
 }
 
 .nav a::after {
@@ -359,9 +359,6 @@
 
 /* ---------- La tienda ---------- */
 
-.store-logo {
-  animation: spin 50s linear infinite;
-}
 
 .store-visual {
   position: relative;

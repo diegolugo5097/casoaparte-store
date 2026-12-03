@@ -12,6 +12,7 @@ import BotAdmin from './BotAdmin.jsx';
 import AccountsAdmin from './AccountsAdmin.jsx';
 import OrdersAdmin from './OrdersAdmin.jsx';
 import PaymentsAdmin from './PaymentsAdmin.jsx';
+import ReviewsAdmin from './ReviewsAdmin.jsx';
 
 const AdminContext = createContext(null);
 export const useAdmin = () => useContext(AdminContext);
@@ -78,6 +79,7 @@ const NAV = [
   ['pedidos', 'Pedidos', '🧾'],
   ['productos', 'Productos', '▦'],
   ['categorias', 'Categorías', '◈'],
+  ['resenas', 'Reseñas', '★'],
   ['contenido', 'Contenido del sitio', '✎'],
   ['pagos', 'Pagos', '$'],
   ['bot', 'Bot y WhatsApp', '☺'],
@@ -106,6 +108,7 @@ function Shell({ admin, onLogout }) {
 
   const logo = imageUrl(data?.site?.logoImageId);
   const pendingCount = (data?.orders || []).filter(o => ['pendiente', 'comprobante'].includes(o.status)).length;
+  const pendingReviews = (data?.reviews || []).filter(r => r.status === 'pending').length;
 
   return (
     <AdminContext.Provider value={{ data, setData, reload, admin }}>
@@ -129,6 +132,7 @@ function Shell({ admin, onLogout }) {
               <span>{icon}</span>
               {label}
               {path === 'pedidos' && pendingCount > 0 && <span className="nav-count">{pendingCount}</span>}
+              {path === 'resenas' && pendingReviews > 0 && <span className="nav-count">{pendingReviews}</span>}
             </NavLink>
           ))}
 
@@ -162,6 +166,7 @@ function Shell({ admin, onLogout }) {
                 <Route index element={<Dashboard />} />
                 <Route path="pedidos" element={<OrdersAdmin />} />
                 <Route path="pagos" element={<PaymentsAdmin />} />
+                <Route path="resenas" element={<ReviewsAdmin />} />
                 <Route path="productos" element={<ProductsAdmin />} />
                 <Route path="categorias" element={<CategoriesAdmin />} />
                 <Route path="contenido" element={<ContentAdmin />} />

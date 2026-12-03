@@ -123,6 +123,14 @@ En **Productos → Editar → Pre-venta**: meta de reservas, reservas hechas por
 - Las reservas se cuentan solas con los pedidos del carrito (los cancelados no cuentan) más las reservas por fuera.
 - Con «Cerrar las reservas al completar la meta», no se aceptan más reservas al llegar al 100 %.
 
+## Reseñas
+
+Cualquier visitante puede dejar una reseña con su nombre, de 1 a 5 estrellas y un comentario, sin registrarse.
+
+- Sección **Reseñas** con el promedio, cuántas hay de cada estrella y las tarjetas de opiniones. La calificación también aparece en el bloque «La tienda».
+- Por defecto, las reseñas nuevas esperan aprobación en **Panel → Reseñas** (Publicar / Ocultar / Eliminar). Se puede activar la publicación automática.
+- Protección contra spam: máximo 4 reseñas por hora desde la misma conexión, un campo invisible que delata a los bots y no se aceptan varios enlaces.
+
 ## Modo noche
 
 Botón de sol y luna en el encabezado de la tienda. La primera vez se usa el modo del sistema del visitante; después se recuerda

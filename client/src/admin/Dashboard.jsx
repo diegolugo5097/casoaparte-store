@@ -24,6 +24,7 @@ export default function Dashboard() {
     [toCheck.length, 'pedidos con comprobante enviado: verifica el pago', 'pedidos'],
     [toShip.length, 'pedidos pagados por enviar', 'pedidos'],
     [unpaid.length, 'pedidos esperando pago', 'pedidos'],
+    [(data.reviews || []).filter(r => r.status === 'pending').length, 'reseñas nuevas por aprobar', 'resenas'],
     [noImages.length, 'productos activos sin fotos', 'productos'],
     [noPrice.length, 'productos activos sin precio (se muestran como "Consultar")', 'productos'],
     [noCategory.length, 'productos sin categoría', 'productos'],

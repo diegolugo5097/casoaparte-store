@@ -64,6 +64,12 @@ export const DEFAULT_SITE = {
     shippingNote: 'El costo del envío se confirma por WhatsApp según tu ciudad.'
   },
 
+  reviewsEnabled: true,
+  reviewsAutoApprove: false,
+  reviewsEyebrow: 'Reseñas',
+  reviewsTitle: 'Lo que dicen {nuestros coleccionistas}.',
+  reviewsDescription: 'Opiniones reales de quienes ya compraron en CasoAparte Store. ¿Ya tienes tu pieza? Cuéntanos cómo te fue.',
+
   preordersEyebrow: 'Pre-venta',
   preordersTitle: 'Asegura la tuya {antes que nadie}.',
   preordersDescription:

@@ -3,6 +3,7 @@ import './store.css';
 import './animations.css';
 import './dark.css';
 import './commerce.css';
+import './reviews.css';
 import { useTheme } from '../lib/theme.js';
 import { Reveal } from '../lib/reveal.jsx';
 import { api } from '../lib/api.js';
@@ -10,7 +11,9 @@ import { activeDiscount, imageUrl, normalize, parseAccentText, productWhatsappMe
 import ProductCard from './ProductCard.jsx';
 import ProductModal from './ProductModal.jsx';
 import BotWidget from './BotWidget.jsx';
-import { CartIcon, SearchIcon, WhatsAppIcon } from './Icons.jsx';
+import { CartIcon, FacebookIcon, InstagramIcon, SearchIcon, TikTokIcon, WhatsAppIcon } from './Icons.jsx';
+import ReviewsSection from './ReviewsSection.jsx';
+import { Stars } from './Stars.jsx';
 import CartDrawer from './CartDrawer.jsx';
 import PreorderProgress from './PreorderProgress.jsx';
 import PriceTag from './PriceTag.jsx';
@@ -101,6 +104,32 @@ export default function StorePage() {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [selected, setSelected] = useState(null);
   const [scrolled, setScrolled] = useState(false);
+  const [reviewFormOpen, setReviewFormOpen] = useState(false);
+
+  // Los botones flotantes (bot y WhatsApp) se detienen justo antes del footer
+  useEffect(() => {
+    if (!data) return undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const footer = document.querySelector('footer');
+      if (!footer) return;
+      const lift = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
+      document.documentElement.style.setProperty('--float-lift', `${Math.round(lift)}px`);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(frame);
+      document.documentElement.style.removeProperty('--float-lift');
+    };
+  }, [data]);
   const { theme, toggle: toggleTheme } = useTheme();
   const heroVisualRef = useRef(null);
 
@@ -221,10 +250,16 @@ export default function StorePage() {
   const avatar = imageUrl(site.bot.avatarImageId) || imageUrl(site.bot.mascotImageId);
   const heroImage = imageUrl(site.heroImageId);
   const socials = [
-    ['Instagram', site.instagram],
-    ['Facebook', site.facebook],
-    ['TikTok', site.tiktok]
+    ['Instagram', site.instagram, InstagramIcon],
+    ['Facebook', site.facebook, FacebookIcon],
+    ['TikTok', site.tiktok, TikTokIcon],
+    ['WhatsApp', whatsappLink(site.whatsappNumber, site.whatsappGreeting), WhatsAppIcon]
   ].filter(([, url]) => url);
+  const reviewStats = data.reviews?.stats || { count: 0, average: 0 };
+  const openReviewForm = () => {
+    setReviewFormOpen(true);
+    document.getElementById('resenas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <CartProvider products={products} enabled={site.payment?.enabled !== false}>
@@ -240,6 +275,7 @@ export default function StorePage() {
           <nav className="nav">
             <a href="#categorias">Colecciones</a>
             {onSale.length > 0 && <a href="#ofertas">Ofertas</a>}
+            {site.reviewsEnabled && <a href="#resenas">Reseñas</a>}
             {preorders.length > 0 && <a href="#preventas">Pre-ventas</a>}
             {featured.length > 0 && <a href="#destacados">Destacados</a>}
             <a href="#catalogo">Catálogo</a>
@@ -523,6 +559,16 @@ export default function StorePage() {
           </div>
         </section>
 
+        {site.reviewsEnabled && (
+          <ReviewsSection
+            site={site}
+            reviews={data.reviews}
+            formOpen={reviewFormOpen}
+            setFormOpen={setReviewFormOpen}
+            SectionHeader={SectionHeader}
+          />
+        )}
+
         <section className="section store-section" id="tienda">
           <div className="container store-grid">
             <Reveal variant="left">
@@ -554,19 +600,40 @@ export default function StorePage() {
               </div>
             </Reveal>
 
-            <Reveal variant="scale" delay={150} className="store-visual">
-              {logo ? (
-                <img className="store-logo" src={logo} alt={site.storeName} loading="lazy" />
-              ) : (
-                <div className="store-visual-mark">
-                  <span>
-                    CASOAPARTE
-                    <br />
-                    STORE
-                  </span>
-                </div>
-              )}
-            </Reveal>
+            {site.reviewsEnabled && (
+              <Reveal variant="scale" delay={150} className="store-rating">
+                {reviewStats.count > 0 ? (
+                  <>
+                    <span className="store-rating-label">Calificación de nuestros clientes</span>
+                    <div className="store-rating-number">
+                      {reviewStats.average.toFixed(1).replace('.', ',')}
+                      <small>/5</small>
+                    </div>
+                    <Stars value={reviewStats.average} size={30} />
+                    <p>
+                      Basado en {reviewStats.count} reseña{reviewStats.count === 1 ? '' : 's'}
+                    </p>
+                    <div className="store-rating-actions">
+                      <a className="btn btn-secondary" href="#resenas">
+                        Leer reseñas
+                      </a>
+                      <button type="button" className="btn btn-primary" onClick={openReviewForm}>
+                        Calificar
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <span className="store-rating-label">¿Ya compraste con nosotros?</span>
+                    <Stars value={0} size={30} />
+                    <p>Cuéntanos cómo te fue y ayuda a otros coleccionistas.</p>
+                    <button type="button" className="btn btn-primary" onClick={openReviewForm}>
+                      Dejar la primera reseña
+                    </button>
+                  </>
+                )}
+              </Reveal>
+            )}
           </div>
         </section>
       </main>
@@ -576,9 +643,10 @@ export default function StorePage() {
           <div className="footer-brand">{site.storeName}</div>
           {socials.length > 0 && (
             <div className="footer-social">
-              {socials.map(([label, url]) => (
-                <a key={label} href={url} target="_blank" rel="noopener noreferrer">
-                  {label}
+              {socials.map(([label, url, Icon]) => (
+                <a key={label} className={`social-link social-${label.toLowerCase()}`} href={url} target="_blank" rel="noopener noreferrer">
+                  <Icon size={20} />
+                  <span>{label}</span>
                 </a>
               ))}
             </div>
@@ -605,6 +673,7 @@ export default function StorePage() {
       <BotWidget
         site={site}
         faqs={data.faqs}
+        reviews={site.reviewsEnabled ? data.reviews : null}
         products={products}
         categories={categories}
         onOpenProduct={openProduct}

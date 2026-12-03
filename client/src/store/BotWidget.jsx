@@ -6,7 +6,7 @@ import { SendIcon } from './Icons.jsx';
 let messageId = 0;
 const nextId = () => ++messageId;
 
-export default function BotWidget({ site, faqs, products, categories, onOpenProduct, onShowCategory, onSearch }) {
+export default function BotWidget({ site, faqs, products, categories, reviews, onOpenProduct, onShowCategory, onSearch }) {
   const bot = site.bot;
   const avatar = imageUrl(bot.avatarImageId) || imageUrl(bot.mascotImageId);
 
@@ -71,7 +71,7 @@ export default function BotWidget({ site, faqs, products, categories, onOpenProd
     if (!value) return;
     pushUser(value);
     setInput('');
-    pushBot(answer(value, { faqs, products, categories, bot, payment: site.payment }));
+    pushBot(answer(value, { faqs, products, categories, bot, payment: site.payment, reviews }));
   };
 
   const askFaq = faq => {

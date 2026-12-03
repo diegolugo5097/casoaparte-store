@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { query } from '../db.js';
+import { getPublicReviews } from './reviews.js';
 import { getSite, getCategories, getProducts, getFaqs, activeDiscount, preorderInfo } from '../data.js';
 
 const router = Router();
@@ -7,11 +8,12 @@ const router = Router();
 /** Todo lo que necesita la tienda pública en una sola llamada. */
 router.get('/bootstrap', async (req, res, next) => {
   try {
-    const [site, categories, products, faqs] = await Promise.all([
+    const [site, categories, products, faqs, reviews] = await Promise.all([
       getSite(),
       getCategories({ onlyActive: true }),
       getProducts({ onlyActive: true }),
-      getFaqs({ onlyActive: true })
+      getFaqs({ onlyActive: true }),
+      getPublicReviews()
     ]);
 
     const activeCategoryIds = new Set(categories.map(c => c.id));
@@ -34,7 +36,8 @@ router.get('/bootstrap', async (req, res, next) => {
             preorder: preorderInfo(product)
           };
         }),
-      faqs: faqs.map(({ id, question, answer, keywords }) => ({ id, question, answer, keywords }))
+      faqs: faqs.map(({ id, question, answer, keywords }) => ({ id, question, answer, keywords })),
+      reviews: site.reviewsEnabled ? reviews : { items: [], stats: { count: 0, average: 0, distribution: {} } }
     });
   } catch (error) {
     next(error);

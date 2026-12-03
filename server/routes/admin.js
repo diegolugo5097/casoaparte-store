@@ -92,14 +92,15 @@ router.get(
 router.get(
   '/overview',
   wrap(async (req, res) => {
-    const [site, categories, products, faqs, orders] = await Promise.all([
+    const [site, categories, products, faqs, orders, reviews] = await Promise.all([
       getSite(),
       getCategories(),
       getProducts(),
       getFaqs(),
-      getOrders()
+      getOrders(),
+      listReviews()
     ]);
-    res.json({ site, categories, products, faqs, orders });
+    res.json({ site, categories, products, faqs, orders, reviews });
   })
 );
 
@@ -376,6 +377,7 @@ router.put(
       const value = req.body[key];
 
       if (key.endsWith('ImageId')) next[key] = intOrNull(value);
+      else if (typeof DEFAULT_SITE[key] === 'boolean') next[key] = bool(value);
       else if (key === 'storeDetails') {
         next[key] = (Array.isArray(value) ? value : [])
           .slice(0, 6)
@@ -492,6 +494,43 @@ router.delete(
   wrap(async (req, res) => {
     await query('DELETE FROM orders WHERE id = $1', [Number(req.params.id)]);
     res.status(204).end();
+  })
+);
+
+// ------------------------------------------------------------------
+// Reseñas
+// ------------------------------------------------------------------
+
+async function listReviews() {
+  const { rows } = await query(
+    `SELECT id, name, rating, comment, status, created_at AS "createdAt"
+       FROM reviews ORDER BY created_at DESC LIMIT 500`
+  );
+  return rows;
+}
+
+router.get('/reviews', wrap(async (req, res) => res.json(await listReviews())));
+
+router.patch(
+  '/reviews/:id',
+  wrap(async (req, res) => {
+    if (!['pending', 'approved', 'hidden'].includes(req.body.status)) {
+      throw new HttpError(400, 'Estado de reseña no válido.');
+    }
+    const { rowCount } = await query('UPDATE reviews SET status = $1 WHERE id = $2', [
+      req.body.status,
+      Number(req.params.id)
+    ]);
+    if (!rowCount) throw new HttpError(404, 'La reseña no existe.');
+    res.json(await listReviews());
+  })
+);
+
+router.delete(
+  '/reviews/:id',
+  wrap(async (req, res) => {
+    await query('DELETE FROM reviews WHERE id = $1', [Number(req.params.id)]);
+    res.json(await listReviews());
   })
 );
 

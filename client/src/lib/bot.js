@@ -91,7 +91,7 @@ function searchProducts(text, products) {
  * Decide qué responder a un mensaje libre del usuario.
  * Devuelve { text, products?, chips? } — los chips son acciones.
  */
-export function answer(message, { faqs, products, categories, bot, payment }) {
+export function answer(message, { faqs, products, categories, bot, payment, reviews }) {
   const text = normalize(message);
   const tokens = tokenize(message);
 
@@ -112,6 +112,16 @@ export function answer(message, { faqs, products, categories, bot, payment }) {
         `Puedes comprar directo en la página: agrega los productos al carrito 🛒, llena tus datos y paga con ${payment.methodName}` +
         (payment.key ? ` (${payment.keyLabel || 'llave'}: ${payment.key})` : '') +
         ' escaneando el QR. Al final te llevo a WhatsApp para que envíes el comprobante.',
+      chips: 'after-faq'
+    };
+  }
+
+  if (/\b(resena|resenas|opinion|opiniones|calificacion|calificar|comentarios|confiable|confianza)\b/.test(text) && reviews) {
+    const { count, average } = reviews.stats || {};
+    return {
+      text: count
+        ? `Nuestros clientes nos califican con ${String(average).replace('.', ',')} de 5 estrellas en ${count} reseña${count === 1 ? '' : 's'} ⭐. Puedes leerlas o dejar la tuya en la sección de Reseñas.`
+        : 'Todavía estamos recogiendo reseñas. Si ya compraste, ¡nos encantaría leer la tuya en la sección de Reseñas!',
       chips: 'after-faq'
     };
   }
